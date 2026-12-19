@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.vercel
+/assets
+/data
+/portfolio
+/index.html
+/styles.css
+/app.js
+/favicon.svg
