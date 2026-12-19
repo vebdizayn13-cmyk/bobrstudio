@@ -167,7 +167,7 @@
   animation-play-state: paused;
 }
 
-/* Hero editorial service slider animations */
+/* Hero editorial service slider animations (Delkind exact timing & easing) */
 @keyframes heroProgressFill {
   from {
     transform: scaleX(0);
@@ -180,7 +180,7 @@
 @keyframes heroSlideReveal {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -188,13 +188,59 @@
   }
 }
 
+@keyframes detailPopIn {
+  from {
+    opacity: 0;
+    transform: translateZ(0) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: translateZ(12px) scale(1);
+  }
+}
+
+@keyframes cursorGlide {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 0px) scale(0.8);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(26px, 14px) scale(1);
+  }
+  58% {
+    opacity: 1;
+    transform: translate(78px, 42px) scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(78px, 42px) scale(0.76);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(78px, 42px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(84px, 46px) scale(0.85);
+  }
+}
+
 .animate-hero-progress {
   transform-origin: left center;
-  animation: heroProgressFill 2600ms linear forwards;
+  animation: heroProgressFill 3333ms linear forwards;
 }
 
 .animate-hero-reveal {
-  animation: heroSlideReveal 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroSlideReveal 520ms cubic-bezier(0.215, 0.61, 0.355, 1) 120ms both;
+}
+
+.animate-detail-pop {
+  animation: detailPopIn 440ms cubic-bezier(0.17, 0.67, 0.3, 1.33) both;
+}
+
+.animate-cursor-glide {
+  animation: cursorGlide 3100ms cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
 /* Hide scrollbars on horizontal chip rails */
