@@ -32,9 +32,8 @@ interface SculpturePreset {
   coral: BlockState;
 }
 
-// 6 distinct 3D tactile block sculptures that morph smoothly with each service slide
 const SCULPTURES: SculpturePreset[] = [
-  // 01: Сайти та лендинги — modular hero cards + floating CTA coral slab
+  // 01: Сайти та лендинги
   {
     plate: { left: "63%", top: "10%", w: "32%", h: "48%", rotX: 16, rotY: -12, rotZ: 1 },
     white1: { left: "5%", top: "13%", w: "28%", h: "27%", rotX: 18, rotY: 10, rotZ: -1 },
@@ -43,7 +42,7 @@ const SCULPTURES: SculpturePreset[] = [
     white4: { left: "37%", top: "49%", w: "28%", h: "29%", rotX: 20, rotY: 0, rotZ: 0 },
     coral: { left: "18%", top: "34%", w: "14%", h: "16%", rotX: 22, rotY: 8, rotZ: -2 },
   },
-  // 02: Інтернет-магазини — 2x2 product grid + floating coral 1-click checkout block
+  // 02: Інтернет-магазини
   {
     plate: { left: "16%", top: "10%", w: "68%", h: "74%", rotX: 14, rotY: -6, rotZ: 0 },
     white1: { left: "20%", top: "15%", w: "28%", h: "28%", rotX: 16, rotY: -4, rotZ: 0 },
@@ -52,7 +51,7 @@ const SCULPTURES: SculpturePreset[] = [
     white4: { left: "52%", top: "48%", w: "28%", h: "28%", rotX: 16, rotY: -8, rotZ: 0 },
     coral: { left: "69%", top: "64%", w: "19%", h: "17%", rotX: 20, rotY: -12, rotZ: 3 },
   },
-  // 03: AI-асистенти — 3D conversational dialog stack + glowing coral AI bubble
+  // 03: AI-асистенти
   {
     plate: { left: "22%", top: "8%", w: "56%", h: "80%", rotX: 12, rotY: -10, rotZ: -1 },
     white1: { left: "12%", top: "16%", w: "44%", h: "18%", rotX: 15, rotY: 6, rotZ: -1 },
@@ -61,7 +60,7 @@ const SCULPTURES: SculpturePreset[] = [
     white3: { left: "66%", top: "16%", w: "18%", h: "16%", rotX: 18, rotY: -12, rotZ: 4 },
     white4: { left: "62%", top: "63%", w: "22%", h: "15%", rotX: 18, rotY: -8, rotZ: -2 },
   },
-  // 04: CRM з AI — 3-column Kanban pipeline + active coral deal card
+  // 04: CRM з AI
   {
     plate: { left: "6%", top: "12%", w: "88%", h: "72%", rotX: 15, rotY: -8, rotZ: 0 },
     white1: { left: "10%", top: "18%", w: "23%", h: "42%", rotX: 16, rotY: -4, rotZ: 0 },
@@ -70,7 +69,7 @@ const SCULPTURES: SculpturePreset[] = [
     white3: { left: "66%", top: "18%", w: "24%", h: "30%", rotX: 16, rotY: -10, rotZ: 0 },
     white4: { left: "66%", top: "53%", w: "24%", h: "21%", rotX: 16, rotY: -10, rotZ: 0 },
   },
-  // 05: Автоматизації на сайті — hub & branches (input -> coral core -> outputs)
+  // 05: Автоматизації на сайті
   {
     plate: { left: "31%", top: "24%", w: "38%", h: "48%", rotX: 18, rotY: 0, rotZ: 0 },
     white1: { left: "5%", top: "36%", w: "24%", h: "24%", rotX: 18, rotY: 12, rotZ: -2 },
@@ -79,7 +78,7 @@ const SCULPTURES: SculpturePreset[] = [
     white3: { left: "71%", top: "40%", w: "23%", h: "22%", rotX: 18, rotY: -12, rotZ: 0 },
     white4: { left: "71%", top: "66%", w: "23%", h: "20%", rotX: 20, rotY: -12, rotZ: -2 },
   },
-  // 06: Дашборди та аналітика — ascending 3D KPI columns + coral growth peak
+  // 06: Дашборди та аналітика
   {
     plate: { left: "10%", top: "14%", w: "80%", h: "70%", rotX: 14, rotY: -10, rotZ: 0 },
     white1: { left: "15%", top: "54%", w: "14%", h: "24%", rotX: 16, rotY: -4, rotZ: 0 },
@@ -126,15 +125,15 @@ export function HeroInteractiveSection({
   return (
     <section
       id="top"
-      className="bg-[#0F0E0D] pt-12 pb-24 sm:pt-16 sm:pb-32"
+      className="bg-[#0F0E0D] pt-10 pb-20 sm:pt-14 sm:pb-28"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
-          {/* Left Ultra-Thin Editorial Headline */}
-          <div className="lg:col-span-7">
-            <h1 className="font-display text-[32px] font-extralight leading-[1.06] tracking-[-0.032em] sm:text-[48px] lg:text-[56px]">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          {/* Left Column: Headline + Subtitle + CTAs + Synced 01/06 Slider directly below CTA */}
+          <div className="lg:col-span-6">
+            <h1 className="font-display text-[32px] font-extralight leading-[1.06] tracking-[-0.032em] sm:text-[46px] lg:text-[54px]">
               <span className="block text-[#B8B0A5]">{t.hero.lineMuted}</span>
               <span className="mt-2 block text-[#F3EFE8]">
                 {t.hero.lineBrightBefore}
@@ -142,12 +141,13 @@ export function HeroInteractiveSection({
                 {t.hero.lineBrightAfter}
               </span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#B8B0A5] sm:text-lg">
+
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#B8B0A5] sm:text-lg">
               {t.hero.subtitle}
             </p>
 
-            {/* Stacked / Responsive Pill CTAs */}
-            <div className="mt-8 flex flex-col items-start gap-3.5 sm:flex-row sm:items-center">
+            {/* Primary & Secondary Pill CTAs */}
+            <div className="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <Link
                 href={`${basePath}#contact`}
                 className="btn-accent inline-flex h-[52px] items-center justify-center px-8 text-[15px]"
@@ -163,22 +163,77 @@ export function HeroInteractiveSection({
             </div>
 
             {/* Micro Trust Line */}
-            <p className="mt-7 font-mono-meta text-xs leading-relaxed text-[#8C857B]">
+            <p className="mt-5 font-mono-meta text-xs leading-relaxed text-[#8C857B]">
               {t.hero.trustLine}
             </p>
+
+            {/* Animated 01 / 06 Service Slider directly under the button (exact Delkind position) */}
+            <div className="mt-9 border-t border-[#3A3632]/70 pt-6">
+              <div className="flex items-center gap-4">
+                <div className="font-mono-meta text-xs tracking-[0.08em]">
+                  <span className="font-semibold text-[#F3EFE8]">{pad(activeIndex)}</span>
+                  <span className="mx-1.5 text-[#57514A]">/</span>
+                  <span className="text-[#8C857B]">{pad(rows.length - 1)}</span>
+                </div>
+
+                <div className="flex items-center gap-1.5" role="tablist" aria-label="Services">
+                  {rows.map((row, idx) => {
+                    const isActive = idx === activeIndex;
+                    const isPast = idx < activeIndex;
+                    return (
+                      <button
+                        key={row.code}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-label={row.title}
+                        onClick={() => setActiveIndex(idx)}
+                        className="group relative flex h-5 w-6 items-center sm:w-7 focus:outline-none"
+                      >
+                        <span className="relative h-[2px] w-full overflow-hidden rounded-full bg-[#3A3632] transition group-hover:bg-[#6B655D]">
+                          {isPast && <span className="absolute inset-0 bg-[#8C857B]" />}
+                          {isActive && (
+                            <span
+                              key={`fill-${activeIndex}`}
+                              className="animate-hero-progress absolute inset-0 bg-[#F3EFE8]"
+                              style={{
+                                animationPlayState: paused ? "paused" : "running",
+                              }}
+                            />
+                          )}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div key={current.code} className="animate-hero-reveal mt-4">
+                <Link
+                  href={`${basePath}/portfolio#${current.categoryHash}`}
+                  className="group inline-block"
+                >
+                  <h2 className="font-display text-[26px] font-extralight leading-[1.12] tracking-[-0.025em] text-[#F3EFE8] transition group-hover:text-[#F85B38] sm:text-[36px]">
+                    {current.title}
+                  </h2>
+                </Link>
+                <p className="mt-2 text-sm leading-relaxed text-[#B8B0A5] sm:text-base">
+                  {current.desc}
+                </p>
+              </div>
+            </div>
           </div>
 
-          {/* Right: Delkind-style 3D Tactile Morphing Blocks Animation (synced with slider!) */}
-          <div className="lg:col-span-5">
+          {/* Right Column: Synced 3D Tactile Morphing Blocks Animation */}
+          <div className="lg:col-span-6">
             <div
-              className="relative mx-auto aspect-[4/3] w-full max-w-[540px] overflow-hidden rounded-[24px]"
+              className="relative mx-auto aspect-[4/3] w-full max-w-[620px] overflow-hidden rounded-[24px]"
               style={{
                 background:
                   "radial-gradient(60% 60% at 50% 45%, rgba(243,239,232,0.055) 0%, rgba(15,14,13,0) 75%)",
               }}
               aria-hidden="true"
             >
-              {/* Subtle concentric ambient rings matching reference screenshot */}
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                 <div className="h-[78%] w-[78%] rounded-full border border-[#F3EFE8]/[0.03]" />
               </div>
@@ -186,7 +241,7 @@ export function HeroInteractiveSection({
                 <div className="h-[52%] w-[52%] rounded-full border border-[#F3EFE8]/[0.04]" />
               </div>
 
-              {/* Matte Charcoal Backplate with tiny status pill */}
+              {/* Matte Charcoal Backplate */}
               <div
                 style={blockStyle(sculpture.plate)}
                 className="absolute rounded-[18px] border border-[#3A3632]/70 bg-gradient-to-b from-[#2A2825] to-[#1D1B19] shadow-[0_14px_34px_rgba(0,0,0,0.65)]"
@@ -205,90 +260,17 @@ export function HeroInteractiveSection({
                 )
               )}
 
-              {/* Signature Vibrant Coral-Orange 3D Accent Block */}
+              {/* Vibrant Coral-Orange 3D Accent Block */}
               <div
                 style={blockStyle(sculpture.coral)}
                 className="absolute z-10 rounded-[15px] bg-gradient-to-b from-[#FF7552] via-[#F85B38] to-[#E44927] shadow-[0_8px_0_#A62E14,0_22px_38px_rgba(248,91,56,0.32),inset_0_1px_1px_rgba(255,220,210,0.55)]"
               />
             </div>
-          </div>
-        </div>
 
-        {/* Synchronized Delkind-style Editorial Service Slider */}
-        <div className="mt-12 border-t border-[#3A3632]/70 pt-8 sm:mt-14 sm:pt-9">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <div className="font-mono-meta text-xs tracking-[0.08em]">
-                <span className="font-semibold text-[#F3EFE8]">{pad(activeIndex)}</span>
-                <span className="mx-1.5 text-[#57514A]">/</span>
-                <span className="text-[#8C857B]">{pad(rows.length - 1)}</span>
-              </div>
-
-              <div className="flex items-center gap-1.5" role="tablist" aria-label="Services">
-                {rows.map((row, idx) => {
-                  const isActive = idx === activeIndex;
-                  const isPast = idx < activeIndex;
-                  return (
-                    <button
-                      key={row.code}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-label={row.title}
-                      onClick={() => setActiveIndex(idx)}
-                      className="group relative flex h-5 w-6 items-center sm:w-8 focus:outline-none"
-                    >
-                      <span className="relative h-[2px] w-full overflow-hidden rounded-full bg-[#3A3632] transition group-hover:bg-[#6B655D]">
-                        {isPast && <span className="absolute inset-0 bg-[#8C857B]" />}
-                        {isActive && (
-                          <span
-                            key={`fill-${activeIndex}`}
-                            className="animate-hero-progress absolute inset-0 bg-[#F3EFE8]"
-                            style={{
-                              animationPlayState: paused ? "paused" : "running",
-                            }}
-                          />
-                        )}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="hidden items-center gap-3 font-mono-meta text-[11px] tracking-[0.14em] text-[#8C857B] sm:flex">
+            <div className="mt-4 hidden items-center justify-end gap-3 font-mono-meta text-[11px] tracking-[0.14em] text-[#8C857B] lg:flex">
               <span className="h-px w-8 bg-[#6B655D]" />
               <span>{t.hero.scrollHint}</span>
             </div>
-          </div>
-
-          <div
-            key={current.code}
-            className="animate-hero-reveal mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
-          >
-            <div className="max-w-3xl">
-              <Link
-                href={`${basePath}/portfolio#${current.categoryHash}`}
-                className="group inline-flex items-baseline gap-3"
-              >
-                <h2 className="font-display text-[28px] font-extralight leading-[1.1] tracking-[-0.025em] text-[#F3EFE8] transition group-hover:text-[#F85B38] sm:text-[40px] lg:text-[46px]">
-                  {current.title}
-                </h2>
-              </Link>
-              <p className="mt-2.5 text-base leading-relaxed text-[#B8B0A5] sm:text-[18px]">
-                {current.desc}
-              </p>
-            </div>
-
-            <Link
-              href={`${basePath}#services`}
-              className="inline-flex shrink-0 items-center gap-2 font-mono-meta text-xs text-[#8C857B] transition hover:text-[#F85B38]"
-            >
-              <span className="text-[#F3EFE8]">{current.price}</span>
-              <span>·</span>
-              <span>{current.timeline}</span>
-              <span className="text-[#F85B38]">→</span>
-            </Link>
           </div>
         </div>
       </div>
