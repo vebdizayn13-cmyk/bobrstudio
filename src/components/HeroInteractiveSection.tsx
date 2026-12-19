@@ -9,7 +9,7 @@ interface HeroInteractiveSectionProps {
   basePath: string;
 }
 
-const SLIDE_DURATION_MS = 4500;
+const SLIDE_DURATION_MS = 2600;
 
 interface BlockState {
   left: string;
@@ -98,7 +98,7 @@ function blockStyle(b: BlockState): React.CSSProperties {
     transform: `perspective(900px) rotateX(${b.rotX}deg) rotateY(${b.rotY}deg) rotateZ(${b.rotZ}deg) scale(${b.scale ?? 1})`,
     opacity: b.opacity ?? 1,
     transition:
-      "left 780ms cubic-bezier(0.22, 1, 0.36, 1), top 780ms cubic-bezier(0.22, 1, 0.36, 1), width 780ms cubic-bezier(0.22, 1, 0.36, 1), height 780ms cubic-bezier(0.22, 1, 0.36, 1), transform 780ms cubic-bezier(0.22, 1, 0.36, 1)",
+      "left 480ms cubic-bezier(0.22, 1, 0.36, 1), top 480ms cubic-bezier(0.22, 1, 0.36, 1), width 480ms cubic-bezier(0.22, 1, 0.36, 1), height 480ms cubic-bezier(0.22, 1, 0.36, 1), transform 480ms cubic-bezier(0.22, 1, 0.36, 1)",
   };
 }
 

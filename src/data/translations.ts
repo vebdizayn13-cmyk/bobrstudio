@@ -174,11 +174,11 @@ const uk: TranslationDict = {
   },
   facts: {
     items: [
-      { num: "01", text: "Фокус на лідогенерації та конверсії з Google і Meta Ads" },
-      { num: "02", text: "Ціна й термін — письмово до початку робіт" },
+      { num: "01", text: "Запуск за 3–7 днів — без місяців очікування" },
+      { num: "02", text: "Ціна й термін — письмово до початку" },
       { num: "03", text: "Відповімо протягом години в робочий час" },
-      { num: "04", text: "Бровари, Україна — працюємо з ЄС онлайн" },
-      { num: "05", text: "Код, домен і всі доступи — на 100% ваші" },
+      { num: "04", text: "Працюємо з Україною та ЄС, онлайн по всьому світу" },
+      { num: "05", text: "Код, домен і доступи — ваші" },
     ],
   },
   services: {
@@ -442,11 +442,11 @@ const en: TranslationDict = {
   },
   facts: {
     items: [
-      { num: "01", text: "Built for lead generation & Google/Meta Ads conversion" },
-      { num: "02", text: "Fixed price and deadline confirmed in writing" },
+      { num: "01", text: "Launch in 3–7 days — no months of waiting" },
+      { num: "02", text: "Price & deadline confirmed in writing" },
       { num: "03", text: "We reply within 1 hour during working hours" },
-      { num: "04", text: "Brovary, Ukraine — working with EU clients online" },
-      { num: "05", text: "Code, domain, and all accounts belong 100% to you" },
+      { num: "04", text: "Working with Ukraine & EU, online worldwide" },
+      { num: "05", text: "Code, domain, and all accounts are yours" },
     ],
   },
   services: {

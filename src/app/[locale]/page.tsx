@@ -52,7 +52,7 @@ export default async function HomePage({
                     <div className="font-mono-meta text-[11px] font-medium tracking-[0.08em] text-[#B5321A]">
                       {fact.num}
                     </div>
-                    <p className="mt-4 font-display text-[20px] font-light leading-[1.24] tracking-[-0.02em] text-[#151311] sm:text-[22px]">
+                    <p className="mt-4 font-display text-[18px] font-normal leading-[1.3] tracking-[-0.015em] text-[#151311] sm:text-[19px]">
                       {fact.text}
                     </p>
                   </div>

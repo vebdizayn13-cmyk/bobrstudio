@@ -190,11 +190,11 @@
 
 .animate-hero-progress {
   transform-origin: left center;
-  animation: heroProgressFill 4500ms linear forwards;
+  animation: heroProgressFill 2600ms linear forwards;
 }
 
 .animate-hero-reveal {
-  animation: heroSlideReveal 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroSlideReveal 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Hide scrollbars on horizontal chip rails */
