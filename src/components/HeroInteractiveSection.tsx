@@ -385,10 +385,13 @@ export function HeroInteractiveSection({
               </div>
             </div>
 
-            <div className="mt-4 hidden items-center justify-end gap-3 font-mono-meta text-[11px] tracking-[0.14em] text-[#8C857B] lg:flex">
-              <span className="h-px w-8 bg-[#6B655D]" />
+            <a
+              href="#facts-sheet"
+              className="group mt-4 hidden items-center justify-end gap-3 font-mono-meta text-[11px] tracking-[0.14em] text-[#8C857B] transition hover:text-[#F3EFE8] lg:flex"
+            >
+              <span className="h-px w-8 bg-[#6B655D] transition-all group-hover:w-12 group-hover:bg-[#F85B38]" />
               <span>{t.hero.scrollHint}</span>
-            </div>
+            </a>
           </div>
         </div>
       </div>

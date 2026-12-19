@@ -9,6 +9,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { LiveSitePreview } from "@/components/LiveSitePreview";
 import { HeroInteractiveSection } from "@/components/HeroInteractiveSection";
+import { HeroScrollWrapper } from "@/components/HeroScrollWrapper";
 import { FaqSection } from "@/components/FaqSection";
 import { ContactFormSection } from "@/components/ContactFormSection";
 
@@ -30,14 +31,19 @@ export default async function HomePage({
 
       <main className="flex-1">
         {/* ============================================================
-            LAYER 0: DARK HERO (#0F0E0D) WITH SYNCED 3D BLOCKS + SLIDER
+            LAYER 0: STICKY DARK HERO WITH CURTAIN SCROLL REVEAL
             ============================================================ */}
-        <HeroInteractiveSection t={t} basePath={base} />
+        <HeroScrollWrapper>
+          <HeroInteractiveSection t={t} basePath={base} />
+        </HeroScrollWrapper>
 
         {/* ============================================================
-            LAYER 1: WARM PAPER SHEET (#F6F3EE) — FACTS + SERVICES
+            LAYER 1: WARM PAPER SHEET (#F6F3EE) — GLIDES OVER HERO
             ============================================================ */}
-        <section className="sheet-base sheet-paper pt-16 pb-24 sm:pt-20 sm:pb-32">
+        <section
+          id="facts-sheet"
+          className="sheet-base sheet-paper z-10 pt-16 pb-24 sm:pt-20 sm:pb-32"
+        >
           <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
             {/* 01 Facts Hairline Grid (Delkind display font 300 weight + no orphan cell) */}
             <div className="overflow-hidden rounded-[22px] border border-[#D6CFC3] bg-[#D6CFC3]">
@@ -136,7 +142,7 @@ export default async function HomePage({
         {/* ============================================================
             LAYER 2: DARK SHEET (#0F0E0D) — PORTFOLIO PREVIEW + REVIEWS
             ============================================================ */}
-        <section id="examples" className="sheet-base sheet-dark pt-20 pb-28 sm:pt-24 sm:pb-32">
+        <section id="examples" className="sheet-base sheet-dark z-20 pt-20 pb-28 sm:pt-24 sm:pb-32">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
             {/* 03 Portfolio Preview */}
             <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -253,7 +259,7 @@ export default async function HomePage({
         {/* ============================================================
             LAYER 3: VIBRANT ORANGE SHEET (#F85B38) — PROCESS + MARQUEE
             ============================================================ */}
-        <section id="steps" className="sheet-base sheet-orange pt-20 pb-20 sm:pt-24 sm:pb-24">
+        <section id="steps" className="sheet-base sheet-orange z-20 pt-20 pb-20 sm:pt-24 sm:pb-24">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
             <div className="font-mono-meta text-xs font-medium tracking-[0.12em] text-[#391F17] uppercase">
               {t.process.eyebrow}
@@ -315,7 +321,7 @@ export default async function HomePage({
         {/* ============================================================
             LAYER 4: WARM PAPER SHEET (#F6F3EE) — PRICING + GUARANTEES + FAQ
             ============================================================ */}
-        <section id="pricing" className="sheet-base sheet-paper pt-20 pb-8 sm:pt-24">
+        <section id="pricing" className="sheet-base sheet-paper z-20 pt-20 pb-8 sm:pt-24">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
             {/* 06 Pricing Header */}
             <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
