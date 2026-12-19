@@ -8,6 +8,7 @@ import { CASE_STUDIES } from "@/data/cases";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { LiveSitePreview } from "@/components/LiveSitePreview";
+import { HeroServiceSlider } from "@/components/HeroServiceSlider";
 import { FaqSection } from "@/components/FaqSection";
 import { ContactFormSection } from "@/components/ContactFormSection";
 
@@ -103,26 +104,12 @@ export default async function HomePage({
               </div>
             </div>
 
-            {/* Bottom Hero Progress Rail + Scroll Hint */}
-            <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-[#3A3632]/70 pt-6">
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono-meta text-[11px] text-[#8C857B]">
-                {t.services.rows.map((r, idx) => (
-                  <Link
-                    key={r.code}
-                    href={`${base}#services`}
-                    className={`transition hover:text-[#F3EFE8] ${
-                      idx === 0 ? "text-[#F85B38]" : ""
-                    }`}
-                  >
-                    {r.code} {r.title}
-                  </Link>
-                ))}
-              </div>
-              <div className="hidden items-center gap-3 font-mono-meta text-[11px] tracking-[0.14em] text-[#8C857B] sm:flex">
-                <span className="h-px w-8 bg-[#6B655D]" />
-                <span>{t.hero.scrollHint}</span>
-              </div>
-            </div>
+            {/* Animated Delkind-style Editorial Service Slider */}
+            <HeroServiceSlider
+              rows={t.services.rows}
+              basePath={base}
+              scrollHint={t.hero.scrollHint}
+            />
           </div>
         </section>
 
