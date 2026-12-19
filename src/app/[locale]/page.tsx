@@ -39,15 +39,20 @@ export default async function HomePage({
             ============================================================ */}
         <section className="sheet-base sheet-paper pt-16 pb-24 sm:pt-20 sm:pb-32">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
-            {/* 01 Facts Hairline Grid (5 columns, 1px hairline via gap-px) */}
+            {/* 01 Facts Hairline Grid (Delkind display font 300 weight + no orphan cell) */}
             <div className="overflow-hidden rounded-[22px] border border-[#D6CFC3] bg-[#D6CFC3]">
               <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-5">
-                {t.facts.items.map((fact) => (
-                  <div key={fact.num} className="bg-[#FCFBF8] p-6">
-                    <div className="font-mono-meta text-xs font-medium text-[#B5321A]">
+                {t.facts.items.map((fact, idx) => (
+                  <div
+                    key={fact.num}
+                    className={`bg-[#FCFBF8] p-7 sm:p-8 ${
+                      idx === t.facts.items.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""
+                    }`}
+                  >
+                    <div className="font-mono-meta text-[11px] font-medium tracking-[0.08em] text-[#B5321A]">
                       {fact.num}
                     </div>
-                    <p className="mt-3 text-[15px] leading-snug text-[#151311]">
+                    <p className="mt-4 font-display text-[20px] font-light leading-[1.24] tracking-[-0.02em] text-[#151311] sm:text-[22px]">
                       {fact.text}
                     </p>
                   </div>
