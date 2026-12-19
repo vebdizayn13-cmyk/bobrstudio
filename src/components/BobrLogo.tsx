@@ -3,10 +3,16 @@ import React from "react";
 interface BobrLogoProps {
   tone?: "dark" | "light";
   size?: "md" | "lg";
+  subtitle?: string;
   className?: string;
 }
 
-export function BobrLogo({ tone = "dark", size = "md", className = "" }: BobrLogoProps) {
+export function BobrLogo({
+  tone = "dark",
+  size = "md",
+  subtitle,
+  className = "",
+}: BobrLogoProps) {
   const stroke = tone === "dark" ? "#F3EFE8" : "#151311";
   const accent = "#F85B38";
   const isLarge = size === "lg";
@@ -61,22 +67,32 @@ export function BobrLogo({ tone = "dark", size = "md", className = "" }: BobrLog
         />
       </svg>
 
-      {/* Bold stacked two-line wordmark */}
-      <div className="flex flex-col leading-[1.02]">
-        <span
-          className={`font-display font-semibold tracking-[0.12em] uppercase ${
-            isLarge ? "text-[22px]" : "text-[19px]"
-          } ${tone === "dark" ? "text-[#F3EFE8]" : "text-[#151311]"}`}
-        >
-          BOBR
-        </span>
-        <span
-          className={`font-mono-meta tracking-[0.24em] uppercase ${
-            isLarge ? "text-[12px]" : "text-[11px]"
-          } ${tone === "dark" ? "text-[#8C857B]" : "text-[#57514A]"}`}
-        >
-          STUDIO
-        </span>
+      <div className="flex flex-col leading-[1.04]">
+        <div className="flex items-baseline gap-1.5">
+          <span
+            className={`font-display font-semibold tracking-[0.12em] uppercase ${
+              isLarge ? "text-[22px]" : "text-[18px]"
+            } ${tone === "dark" ? "text-[#F3EFE8]" : "text-[#151311]"}`}
+          >
+            BOBR
+          </span>
+          <span
+            className={`font-mono-meta tracking-[0.22em] uppercase ${
+              isLarge ? "text-[12px]" : "text-[11px]"
+            } ${tone === "dark" ? "text-[#8C857B]" : "text-[#57514A]"}`}
+          >
+            STUDIO
+          </span>
+        </div>
+        {subtitle && (
+          <span
+            className={`mt-1 text-[11px] font-normal tracking-[0.01em] ${
+              tone === "dark" ? "text-[#B8B0A5]" : "text-[#57514A]"
+            }`}
+          >
+            {subtitle}
+          </span>
+        )}
       </div>
     </div>
   );

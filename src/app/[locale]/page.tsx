@@ -8,7 +8,7 @@ import { CASE_STUDIES } from "@/data/cases";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { LiveSitePreview } from "@/components/LiveSitePreview";
-import { HeroServiceSlider } from "@/components/HeroServiceSlider";
+import { HeroInteractiveSection } from "@/components/HeroInteractiveSection";
 import { FaqSection } from "@/components/FaqSection";
 import { ContactFormSection } from "@/components/ContactFormSection";
 
@@ -30,88 +30,9 @@ export default async function HomePage({
 
       <main className="flex-1">
         {/* ============================================================
-            LAYER 0: DARK HERO (#0F0E0D)
+            LAYER 0: DARK HERO (#0F0E0D) WITH SYNCED 3D BLOCKS + SLIDER
             ============================================================ */}
-        <section id="top" className="bg-[#0F0E0D] pt-14 pb-24 sm:pt-20 sm:pb-32">
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
-            <div className="grid items-end gap-12 lg:grid-cols-12">
-              {/* Left Ultra-Thin Editorial Headline */}
-              <div className="lg:col-span-7">
-                <div className="font-mono-meta text-xs font-medium tracking-[0.14em] text-[#F85B38] uppercase">
-                  {t.hero.eyebrow}
-                </div>
-                <h1 className="mt-4 font-display text-[32px] font-extralight leading-[1.06] tracking-[-0.032em] sm:text-[48px] lg:text-[56px]">
-                  <span className="block text-[#B8B0A5]">{t.hero.lineMuted}</span>
-                  <span className="mt-2 block text-[#F3EFE8]">
-                    {t.hero.lineBrightBefore}
-                    <span className="font-normal text-[#F85B38]">{t.hero.lineAccent}</span>
-                    {t.hero.lineBrightAfter}
-                  </span>
-                </h1>
-                <p className="mt-6 max-w-xl text-base leading-relaxed text-[#B8B0A5] sm:text-lg">
-                  {t.hero.subtitle}
-                </p>
-
-                {/* Stacked / Responsive Pill CTAs */}
-                <div className="mt-9 flex flex-col items-start gap-3.5 sm:flex-row sm:items-center">
-                  <Link
-                    href={`${base}#contact`}
-                    className="btn-accent inline-flex h-[52px] items-center justify-center px-8 text-[15px]"
-                  >
-                    {t.hero.primaryCta}
-                  </Link>
-                  <Link
-                    href={`${base}/portfolio`}
-                    className="btn-ghost-dark inline-flex h-[52px] items-center justify-center px-7 text-[15px]"
-                  >
-                    {t.hero.secondaryCta}
-                  </Link>
-                </div>
-
-                {/* Micro Trust Line */}
-                <p className="mt-7 font-mono-meta text-xs leading-relaxed text-[#8C857B]">
-                  {t.hero.trustLine}
-                </p>
-              </div>
-
-              {/* Right Live Interactive Showcase Card */}
-              <div className="lg:col-span-5">
-                <div className="overflow-hidden rounded-[22px] border border-[#3A3632] bg-[#171615] p-3 shadow-2xl">
-                  <div className="aspect-[4/3] overflow-hidden rounded-[14px] border border-[#2B2825]">
-                    <LiveSitePreview
-                      url={CASE_STUDIES[0].liveUrl}
-                      title={CASE_STUDIES[0].translations[typedLocale].shortTitle}
-                    />
-                  </div>
-                  <div className="mt-3 flex items-center justify-between px-2 pb-1">
-                    <div>
-                      <div className="font-mono-meta text-[10px] text-[#F85B38]">
-                        01 / {CASE_STUDIES.length} · LIVE ON VERCEL
-                      </div>
-                      <div className="text-sm font-medium text-[#F3EFE8]">
-                        {CASE_STUDIES[0].translations[typedLocale].shortTitle} · {t.services.rows[0].price}
-                      </div>
-                    </div>
-                    <Link
-                      href={`${base}/portfolio`}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-[#3A3632] text-[#F3EFE8] transition hover:border-[#F85B38] hover:bg-[#F85B38] hover:text-[#0F0E0D]"
-                      aria-label="Open portfolio"
-                    >
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Animated Delkind-style Editorial Service Slider */}
-            <HeroServiceSlider
-              rows={t.services.rows}
-              basePath={base}
-              scrollHint={t.hero.scrollHint}
-            />
-          </div>
-        </section>
+        <HeroInteractiveSection t={t} basePath={base} />
 
         {/* ============================================================
             LAYER 1: WARM PAPER SHEET (#F6F3EE) — FACTS + SERVICES

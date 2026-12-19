@@ -36,7 +36,7 @@ export function Navbar({ locale, t, mode = "home" }: NavbarProps) {
       <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 sm:px-8">
         <div className="flex items-center gap-6">
           <Link href={base} className="focus:outline-none">
-            <BobrLogo tone="dark" />
+            <BobrLogo tone="dark" subtitle={t.hero.eyebrow} />
           </Link>
           {mode !== "home" && (
             <Link
