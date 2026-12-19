@@ -23,10 +23,12 @@ export interface TranslationDict {
     backToCases: string;
   };
   hero: {
+    eyebrow: string;
     lineMuted: string;
     lineBrightBefore: string;
     lineAccent: string;
     lineBrightAfter: string;
+    subtitle: string;
     primaryCta: string;
     secondaryCta: string;
     trustLine: string;
@@ -157,11 +159,14 @@ const uk: TranslationDict = {
     backToCases: "Усі роботи",
   },
   hero: {
-    lineMuted: "Робили сайти без ШІ.",
-    lineBrightBefore: "Тепер — швидше і на ",
+    eyebrow: "Розробка сайтів для бізнесу",
+    lineMuted: "Платіть за результат, а не за тижні рутини.",
+    lineBrightBefore: "Швидше і на ",
     lineAccent: "70%",
     lineBrightAfter: " вигідніше.",
-    primaryCta: "Обговорити завдання",
+    subtitle:
+      "Проєктуємо й запускаємо сайти, які приносять заявки — за дні, а не місяці.",
+    primaryCta: "Обговорити проєкт",
     secondaryCta: "Дивитися всі роботи →",
     trustLine:
       "Висококонверсійні продукти під рекламу · Лендинг від €380 · Фіксована ціна й термін · Оплата 50/50",
@@ -422,11 +427,14 @@ const en: TranslationDict = {
     backToCases: "All works",
   },
   hero: {
-    lineMuted: "Built great websites without AI.",
-    lineBrightBefore: "Now — faster and ",
+    eyebrow: "Business website development",
+    lineMuted: "Pay for results, not weeks of routine.",
+    lineBrightBefore: "Faster and ",
     lineAccent: "70%",
     lineBrightAfter: " more affordable.",
-    primaryCta: "Discuss your task",
+    subtitle:
+      "We design and launch websites that bring leads — in days, not months.",
+    primaryCta: "Discuss your project",
     secondaryCta: "Explore all works →",
     trustLine:
       "High-conversion products for paid ads · Landing from €380 · Fixed price & deadline · 50/50 payment",
@@ -683,11 +691,14 @@ const de: TranslationDict = {
   },
   hero: {
     ...en.hero,
-    lineMuted: "Starke Websites ohne KI gebaut.",
-    lineBrightBefore: "Jetzt — schneller und ",
+    eyebrow: "Webentwicklung für Unternehmen",
+    lineMuted: "Zahlen Sie für Ergebnisse, nicht für Wochen voller Routine.",
+    lineBrightBefore: "Schneller und ",
     lineAccent: "70%",
     lineBrightAfter: " günstiger.",
-    primaryCta: "Aufgabe besprechen",
+    subtitle:
+      "Wir entwickeln und starten Websites, die Anfragen bringen — in Tagen statt Monaten.",
+    primaryCta: "Projekt besprechen",
     secondaryCta: "Alle Arbeiten ansehen →",
     trustLine: "Konversionsstarke Produkte für Werbung · Landingpage ab €380 · Festpreis · 50/50",
     scrollHint: "SCROLLEN",
@@ -718,11 +729,14 @@ const pl: TranslationDict = {
   },
   hero: {
     ...en.hero,
-    lineMuted: "Tworzyliśmy świetne strony bez AI.",
-    lineBrightBefore: "Teraz — szybciej i o ",
+    eyebrow: "Tworzenie stron dla biznesu",
+    lineMuted: "Płać za efekt, nie za tygodnie rutyny.",
+    lineBrightBefore: "Szybciej i o ",
     lineAccent: "70%",
     lineBrightAfter: " korzystniej.",
-    primaryCta: "Omów zadanie",
+    subtitle:
+      "Projektujemy i uruchamiamy strony, które generują zapytania — w dni, nie miesiące.",
+    primaryCta: "Omów projekt",
     secondaryCta: "Zobacz wszystkie realizacje →",
     trustLine: "Produkty pod reklamy · Landing od €380 · Stała cena i termin · Płatność 50/50",
     scrollHint: "PRZEWIŃ",
@@ -746,10 +760,13 @@ const es: TranslationDict = {
   nav: { ...en.nav, services: "Servicios", portfolio: "Trabajos", pricing: "Precios", cta: "Hablemos" },
   hero: {
     ...en.hero,
-    lineMuted: "Hacíamos grandes webs sin IA.",
-    lineBrightBefore: "Ahora — más rápido y ",
+    eyebrow: "Desarrollo web para empresas",
+    lineMuted: "Paga por resultados, no por semanas de rutina.",
+    lineBrightBefore: "Más rápido y ",
     lineAccent: "70%",
     lineBrightAfter: " más rentable.",
+    subtitle:
+      "Diseñamos y lanzamos webs que generan clientes — en días, no en meses.",
     primaryCta: "Hablar del proyecto",
     secondaryCta: "Ver todos los trabajos →",
   },
@@ -760,10 +777,13 @@ const fr: TranslationDict = {
   nav: { ...en.nav, services: "Services", portfolio: "Réalisations", pricing: "Tarifs", cta: "Discutons" },
   hero: {
     ...en.hero,
-    lineMuted: "Nous faisions de grands sites sans IA.",
-    lineBrightBefore: "Maintenant — plus vite et ",
+    eyebrow: "Création de sites pour entreprises",
+    lineMuted: "Payez pour des résultats, pas pour des semaines de routine.",
+    lineBrightBefore: "Plus vite et ",
     lineAccent: "70%",
     lineBrightAfter: " plus avantageux.",
+    subtitle:
+      "Nous concevons et lançons des sites qui génèrent des demandes — en quelques jours, pas en mois.",
     primaryCta: "Discuter du projet",
     secondaryCta: "Voir toutes les réalisations →",
   },
@@ -774,10 +794,13 @@ const it: TranslationDict = {
   nav: { ...en.nav, services: "Servizi", portfolio: "Lavori", pricing: "Prezzi", cta: "Parliamone" },
   hero: {
     ...en.hero,
-    lineMuted: "Creavamo ottimi siti senza AI.",
-    lineBrightBefore: "Ora — più veloci e ",
+    eyebrow: "Sviluppo siti web per aziende",
+    lineMuted: "Paga per i risultati, non per settimane di routine.",
+    lineBrightBefore: "Più veloce e ",
     lineAccent: "70%",
-    lineBrightAfter: " più convenienti.",
+    lineBrightAfter: " più conveniente.",
+    subtitle:
+      "Progettiamo e lanciamo siti che portano richieste — in giorni, non in mesi.",
     primaryCta: "Parla del progetto",
     secondaryCta: "Vedi tutti i lavori →",
   },

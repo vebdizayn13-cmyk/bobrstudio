@@ -36,7 +36,10 @@ export default async function HomePage({
             <div className="grid items-end gap-12 lg:grid-cols-12">
               {/* Left Ultra-Thin Editorial Headline */}
               <div className="lg:col-span-7">
-                <h1 className="font-display text-[36px] font-extralight leading-[1.03] tracking-[-0.035em] sm:text-[56px] lg:text-[68px]">
+                <div className="font-mono-meta text-xs font-medium tracking-[0.14em] text-[#F85B38] uppercase">
+                  {t.hero.eyebrow}
+                </div>
+                <h1 className="mt-4 font-display text-[32px] font-extralight leading-[1.06] tracking-[-0.032em] sm:text-[48px] lg:text-[56px]">
                   <span className="block text-[#B8B0A5]">{t.hero.lineMuted}</span>
                   <span className="mt-2 block text-[#F3EFE8]">
                     {t.hero.lineBrightBefore}
@@ -44,9 +47,12 @@ export default async function HomePage({
                     {t.hero.lineBrightAfter}
                   </span>
                 </h1>
+                <p className="mt-6 max-w-xl text-base leading-relaxed text-[#B8B0A5] sm:text-lg">
+                  {t.hero.subtitle}
+                </p>
 
                 {/* Stacked / Responsive Pill CTAs */}
-                <div className="mt-10 flex flex-col items-start gap-3.5 sm:flex-row sm:items-center">
+                <div className="mt-9 flex flex-col items-start gap-3.5 sm:flex-row sm:items-center">
                   <Link
                     href={`${base}#contact`}
                     className="btn-accent inline-flex h-[52px] items-center justify-center px-8 text-[15px]"
