@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ФАВОРИТБУД — Профнастил, сендвіч-панелі та покрівля (Варіант №3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #ffffff;
+      --bg: #f5f6f8;
+      --ink: #14181f;
+      --ink-soft: #4e5766;
+      --muted: #7a8494;
+      --line: #e6e8ee;
+      --red: #c81e25;
+      --red-dark: #a6161c;
+      --red-soft: #fdf1f2;
+      --wrap: 1240px;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.5;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Top utility bar (Lafarge style) */
+    .top-strip {
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      padding: 8px 0;
+    }
+    .top-strip-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .version-links {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .version-links a {
+      color: var(--red);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .version-links a:hover { text-decoration: underline; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 74px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--red);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-weight: 600;
+      font-size: 14px;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--red); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: #cbd2dc; }
+    .btn:active { transform: translateY(0); }
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+      box-shadow: 0 8px 20px rgba(200, 30, 37, 0.22);
+    }
+    .btn-red:hover { background: var(--red-dark); border-color: var(--red-dark); }
+    .btn-cart {
+      padding: 9px 14px;
+      background: var(--bg);
+    }
+    .cart-badge {
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 5px;
+    }
+
+    /* Hero (Lafarge Signature Frosted Glass Card over Full-Width Rounded Photo) */
+    .hero {
+      padding: 24px 0 48px;
+    }
+    .hero-frame {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      min-height: 490px;
+      background: #dfe4ea url('images/hero-roofing.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 44px;
+      box-shadow: 0 20px 50px rgba(20, 24, 31, 0.08);
+    }
+    .hero-glass {
+      max-width: 530px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 18px;
+      padding: 34px 36px;
+      box-shadow: 0 18px 40px rgba(20, 24, 31, 0.12);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--red);
+      background: var(--red-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero-glass h1 {
+      font-size: clamp(28px, 3.4vw, 42px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+    .hero-glass p {
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin: 0 0 24px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .fact-pill {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .fact-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--red-soft);
+      color: var(--red);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .fact-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .fact-txt { font-size: 12.5px; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 66px 0; }
+    .bg-soft { background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .sec-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 34px;
+    }
+    .sec-kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      background: var(--red-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .sec-title {
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 0 0 8px;
+      line-height: 1.16;
+    }
+    .sec-sub {
+      color: var(--ink-soft);
+      font-size: 15px;
+      margin: 0;
+    }
+
+    /* Catalog (Lafarge Clean White Cards + Crimson Corner Icon Badge) */
+    .cat-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-tab {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .cat-tab:hover { border-color: var(--red); color: var(--red); }
+    .cat-tab.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    .cat-search {
+      width: 260px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 13.5px;
+      background: var(--white);
+      outline: none;
+    }
+    .cat-search:focus { border-color: var(--red); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .prod-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(20, 24, 31, 0.04);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .prod-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(20, 24, 31, 0.08);
+    }
+    .prod-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #ebedf0;
+    }
+    .prod-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Signature Lafarge red floating corner badge */
+    .red-corner-badge {
+      position: absolute;
+      bottom: -14px;
+      left: 18px;
+      background: var(--red);
+      color: #fff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      box-shadow: 0 6px 16px rgba(200, 30, 37, 0.32);
+    }
+    .prod-body {
+      padding: 26px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .prod-cat {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .prod-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .prod-desc {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin: 0 0 14px;
+      flex: 1;
+    }
+    .prod-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .prod-price {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .prod-unit { font-family: inherit; font-size: 11.5px; font-weight: 500; color: var(--muted); }
+    .prod-add {
+      background: transparent;
+      border: none;
+      color: var(--red);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.14s;
+    }
+    .prod-add:hover { background: var(--red-soft); }
+
+    /* Calculator (Lafarge Signature Red-Topped Estimate Card!) */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+    .calc-form {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .calc-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--white);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+    .calc-switch button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .calc-switch button.active {
+      background: var(--red);
+      color: #fff;
+    }
+    .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .input, .select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #d5dae2;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--red); }
+    .range-row { display: flex; align-items: center; gap: 12px; }
+    .range-row input[type="range"] { flex: 1; accent-color: var(--red); }
+    .checks { display: flex; gap: 16px; flex-wrap: wrap; }
+    .checks label { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .checks input { accent-color: var(--red); width: 16px; height: 16px; }
+
+    .estimate-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 36px rgba(20, 24, 31, 0.07);
+    }
+    .estimate-head {
+      background: var(--red);
+      color: #fff;
+      padding: 18px 24px;
+      font-weight: 800;
+      font-size: 15px;
+      text-align: center;
+    }
+    .estimate-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 18px;
+    }
+    .res-total {
+      font-family: "JetBrains Mono", monospace;
+      font-size: clamp(30px, 3.4vw, 40px);
+      font-weight: 700;
+      color: var(--ink);
+      text-align: center;
+    }
+    .res-disc {
+      display: block;
+      width: fit-content;
+      margin: 6px auto 0;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .res-lines {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13.5px;
+    }
+    .res-line { display: flex; justify-content: space-between; color: var(--ink-soft); }
+    .res-line strong { color: var(--ink); font-family: "JetBrains Mono", monospace; }
+
+    /* Services (V1 Structure in Lafarge Clean Style) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .services-photo {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 14px 32px rgba(20, 24, 31, 0.08);
+    }
+    .services-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .service-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .service-item {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .service-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+    .service-item h3 { font-size: 15.5px; font-weight: 800; margin: 0 0 6px; }
+    .service-item p { font-size: 13px; color: var(--ink-soft); margin: 0; }
+
+    /* B2B Advantages */
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .trust-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .trust-card h3 { font-size: 15.5px; font-weight: 800; margin: 0 0 8px; }
+    .trust-card p { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+
+    /* Lafarge Red Rounded CTA Card */
+    .cta-box {
+      background: linear-gradient(135deg, var(--red) 0%, #9f141a 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 38px 42px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 18px 40px rgba(200, 30, 37, 0.22);
+    }
+    .cta-box h2 { font-size: clamp(22px, 2.8vw, 32px); font-weight: 800; margin: 0 0 6px; }
+    .cta-box p { margin: 0; color: rgba(255,255,255,0.88); font-size: 14.5px; max-width: 560px; }
+
+    /* Clean White Architectural Footer (Lafarge Style!) */
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      padding: 54px 0 28px;
+      color: var(--ink-soft);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 36px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+    }
+    footer h4 {
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0 0 12px;
+    }
+    footer p, footer a {
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      text-decoration: none;
+      margin: 0 0 8px;
+      display: block;
+    }
+    footer a:hover { color: var(--red); }
+    .footer-bot {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Drawer & Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 24, 31, 0.52);
+      display: none;
+      z-index: 120;
+    }
+    .overlay.open { display: flex; }
+    .cart-overlay { justify-content: flex-end; }
+    .drawer {
+      background: #fff;
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-head h3 { margin: 0; font-size: 18px; font-weight: 800; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .cart-row { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .qty-box { display: inline-flex; align-items: center; gap: 8px; background: var(--bg); padding: 4px 8px; border-radius: 8px; font-weight: 700; }
+    .qty-box button { border: none; background: #fff; width: 24px; height: 24px; border-radius: 6px; cursor: pointer; font-weight: 800; }
+    .drawer-foot { padding: 18px 20px; border-top: 1px solid var(--line); background: var(--bg); }
+
+    .modal-overlay { align-items: center; justify-content: center; padding: 18px; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(20, 24, 31, 0.22);
+    }
+    .modal-box h3 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
+    .modal-box p { margin: 0 0 16px; color: var(--ink-soft); font-size: 13.5px; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--ink);
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .calc-grid, .services-grid { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      .products-grid, .service-list, .trust-grid, .footer-grid, .f-grid, .hero-facts { grid-template-columns: 1fr; }
+      .brand-sub { display: none; }
+      .brand-mark { width: 32px; height: 32px; font-size: 14px; }
+      .brand-name { font-size: 15px; }
+      .nav-inner { height: 64px; gap: 8px; }
+      .nav-actions { gap: 7px; }
+      .btn-cart { padding: 8px 10px; }
+      .btn-cart .cart-txt { display: none; }
+      .nav-actions .btn-red { padding: 8px 12px; font-size: 12.5px; }
+      .cat-search { width: 100%; }
+      .hero-frame { padding: 18px; min-height: 420px; }
+      .hero-glass { padding: 22px 20px; }
+      .cta-box { padding: 26px 22px; }
+      section { padding: 48px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">
+    <div class="wrap top-strip-inner">
+      <div><strong>ВАРІАНТ №3 (СВІТЛИЙ КОРПОРАТИВНИЙ)</strong> · Демо-концепт для ТОВ ВКП «ФАВОРИТБУД» · Bobr Studio</div>
+      <div class="version-links">
+        <a href="index.html">Варіант №1</a>
+        <span>·</span>
+        <a href="v2.html">Варіант №2 (темний)</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark">ФБ</div>
+        <div>
+          <div class="brand-name">ФАВОРИТБУД</div>
+          <div class="brand-sub">Покрівля · Сендвіч-панелі · Київ</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#catalog">Каталог</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#services">Монтаж під ключ</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-cart" onclick="openCart()">
+          🛒 <span class="cart-txt">Кошик</span> <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="btn btn-red" onclick="openOrderModal('Замовити прорахунок')">Прорахунок →</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Lafarge-Style Hero with Frosted Glass Card -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-frame">
+          <div class="hero-glass">
+            <div class="eyebrow">Опт і роздріб зі складу · Київ</div>
+            <h1>Надійний профнастил, сендвіч-панелі та покрівля на роки.</h1>
+            <p>
+              Виробництво листів за індивідуальними розмірами (ПС-8 — ПК-75), сендвіч-панелі PIR/PUR та мінвата 60–250 мм, утеплювачі Rockwool / Isover і доставка прямо на об’єкт.
+            </p>
+            <div class="hero-cta">
+              <a href="#calculator" class="btn btn-red">Розрахувати вартість →</a>
+              <a href="#catalog" class="btn">Відкрити каталог</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-facts">
+          <div class="fact-pill">
+            <div class="fact-ico">01</div>
+            <div>
+              <div class="fact-num">ПС-8 — ПК-75</div>
+              <div class="fact-txt">Порізка листів під точний розмір</div>
+            </div>
+          </div>
+          <div class="fact-pill">
+            <div class="fact-ico">02</div>
+            <div>
+              <div class="fact-num">60–250 мм</div>
+              <div class="fact-txt">Сендвіч-панелі PIR/PUR і мінвата</div>
+            </div>
+          </div>
+          <div class="fact-pill">
+            <div class="fact-ico">03</div>
+            <div>
+              <div class="fact-num">З ПДВ / Опт</div>
+              <div class="fact-txt">Доставка по Києву та всій Україні</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog (V1 Structure + Lafarge White Cards with Red Corner Badge) -->
+    <section id="catalog" class="bg-soft">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">Каталог продукції</div>
+          <h2 class="sec-title">Матеріали для міцної покрівлі та фасадів</h2>
+          <p class="sec-sub">Оберіть категорію або додайте потрібні позиції до кошика — підготуємо точний рахунок за 30 хвилин.</p>
+        </div>
+
+        <div class="cat-controls">
+          <div class="cat-tabs">
+            <button class="cat-tab active" data-cat="all" onclick="setCat('all')">Усі товари</button>
+            <button class="cat-tab" data-cat="profnastil" onclick="setCat('profnastil')">Профнастил</button>
+            <button class="cat-tab" data-cat="sandwich" onclick="setCat('sandwich')">Сендвіч-панелі</button>
+            <button class="cat-tab" data-cat="insulation" onclick="setCat('insulation')">Теплоізоляція</button>
+            <button class="cat-tab" data-cat="gutters" onclick="setCat('gutters')">Водостоки та добірні</button>
+          </div>
+          <input class="cat-search" id="catSearch" placeholder="Пошук: ПС-8, PIR, Rockwool..." oninput="renderCatalog()" />
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Calculator (V1 Structure + Lafarge Red-Header Estimate Card) -->
+    <section id="calculator">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">Онлайн-калькулятор</div>
+          <h2 class="sec-title">Швидкий прорахунок без зобов’язань</h2>
+          <p class="sec-sub">Оберіть матеріал, товщину та площу — оптова знижка від 300 м² враховується автоматично.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-form">
+            <div class="calc-switch">
+              <button class="active" id="modeProf" onclick="setCalcMode('profnastil')">Профнастил (ПС / ПК)</button>
+              <button id="modeSand" onclick="setCalcMode('sandwich')">Сендвіч-панелі</button>
+            </div>
+
+            <div class="f-grid" id="calcProfFields">
+              <div class="field">
+                <label>Тип профілю</label>
+                <select class="select" id="calcProfile" onchange="updateCalc()">
+                  <option value="295">Стіновий ПС-8 (паркан / фасад)</option>
+                  <option value="315">Універсальний ПС-10 / ПС-15</option>
+                  <option value="355" selected>Покрівельний ПК-20</option>
+                  <option value="420">Несучий ПК-35 / ПК-45</option>
+                  <option value="485">Промисловий ПК-57 / ПК-75</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Товщина металу</label>
+                <select class="select" id="calcMetalThick" onchange="updateCalc()">
+                  <option value="0.92">0.40 мм (економ)</option>
+                  <option value="1.0" selected>0.45 мм (стандарт)</option>
+                  <option value="1.12">0.50 мм (посилений)</option>
+                  <option value="1.38">0.70 мм (промисловий)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="f-grid" id="calcSandFields" style="display:none;">
+              <div class="field">
+                <label>Наповнювач панелі</label>
+                <select class="select" id="calcFiller" onchange="updateCalc()">
+                  <option value="1.03">PIR / PUR</option>
+                  <option value="1.0" selected>Мінеральна вата</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Товщина сендвіч-панелі</label>
+                <select class="select" id="calcSandThick" onchange="updateCalc()">
+                  <option value="1195">60 мм</option>
+                  <option value="1260" selected>80 мм</option>
+                  <option value="1450">100 мм</option>
+                  <option value="1620">120 мм</option>
+                  <option value="1890">150 мм</option>
+                  <option value="2390">200–250 мм</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Площа об’єкта: <strong id="areaLabel" style="color:var(--red);">180 м²</strong></label>
+              <div class="range-row">
+                <input type="range" id="calcAreaRange" min="20" max="1500" step="10" value="180" oninput="syncArea(this.value)" />
+                <input type="number" class="input" id="calcAreaNum" value="180" style="width:105px;" oninput="syncArea(this.value)" />
+              </div>
+            </div>
+
+            <div class="checks">
+              <label><input type="checkbox" id="optTrims" checked onchange="updateCalc()" /> Добірні елементи (+12%)</label>
+              <label><input type="checkbox" id="optDelivery" onchange="updateCalc()" /> Доставка на об’єкт</label>
+              <label><input type="checkbox" id="optMount" onchange="updateCalc()" /> Монтаж під ключ</label>
+            </div>
+          </div>
+
+          <div class="estimate-card">
+            <div class="estimate-head">Попередній кошторис замовлення</div>
+            <div class="estimate-body">
+              <div>
+                <div class="res-total" id="resTotal">71 568 ₴</div>
+                <div id="resDiscountWrap"></div>
+              </div>
+              <div class="res-lines">
+                <div class="res-line"><span>Матеріал</span><strong id="resMatName">ПК-20 · 0.45 мм</strong></div>
+                <div class="res-line"><span>Ціна за 1 м²</span><strong id="resUnitPrice">355 ₴</strong></div>
+                <div class="res-line"><span>Площа</span><strong id="resArea">180 м²</strong></div>
+                <div class="res-line"><span>Комплектація</span><strong id="resExtras">добірні</strong></div>
+              </div>
+              <button class="btn btn-red" style="width:100%;padding:13px;" onclick="sendCalcToOrder()">Надіслати розрахунок у Telegram →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Turnkey Services (V1 Structure) -->
+    <section id="services" class="bg-soft">
+      <div class="wrap services-grid">
+        <div class="services-photo">
+          <img src="images/cat-roofing-works.jpg" alt="Покрівельні роботи та монтаж ФАВОРИТБУД" />
+        </div>
+        <div>
+          <div class="sec-kicker">Монтажний підрозділ</div>
+          <h2 class="sec-title" style="text-align:left;">Покрівельні та фасадні роботи під ключ</h2>
+          <p class="sec-sub" style="text-align:left;margin-bottom:22px;">Постачаємо матеріали і виконуємо монтаж однією командою — ви отримуєте гарантію на матеріали та роботи в одному договорі.</p>
+
+          <div class="service-list">
+            <div class="service-item">
+              <div class="service-num">01 / ПОКРІВЛЯ</div>
+              <h3>Монтаж і ремонт дахів</h3>
+              <p>Покрівельні роботи будь-якої складності для складів, виробничих цехів та приватних будинків.</p>
+            </div>
+            <div class="service-item">
+              <div class="service-num">02 / ПРОМИСЛОВІСТЬ</div>
+              <h3>Монтаж сендвіч-панелей</h3>
+              <p>Швидке зведення ангарів, холодильних камер, логістичних комплексів і каркасних споруд.</p>
+            </div>
+            <div class="service-item">
+              <div class="service-num">03 / УТЕПЛЕННЯ</div>
+              <h3>Тепло- та гідроізоляція</h3>
+              <p>Укладання Rockwool / Isover, паро- та гідробар’єрів із дотриманням будівельних норм.</p>
+            </div>
+            <div class="service-item">
+              <div class="service-num">04 / КОМПЛЕКТАЦІЯ</div>
+              <h3>Паркани та водостоки</h3>
+              <p>Встановлення парканів із профнастилу та монтаж водостічних систем Plastmo й Акведук.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B2B Trust + Lafarge Red CTA Banner -->
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">Чому обирають нас</div>
+          <h2 class="sec-title">Партнер, на якого можна покластися</h2>
+        </div>
+        <div class="trust-grid" style="margin-bottom:48px;">
+          <div class="trust-card">
+            <h3>Виробництво під розмір</h3>
+            <p>Прокатка профнастилу та нарізка сендвіч-панелей точно під довжину вашого проєкту.</p>
+          </div>
+          <div class="trust-card">
+            <h3>Склад у Києві та доставка</h3>
+            <p>Відвантаження зі складу та доставка спецтранспортом напряму на будмайданчики України.</p>
+          </div>
+          <div class="trust-card">
+            <h3>Будь-яка форма оплати</h3>
+            <p>Працюємо з ПДВ для юридичних осіб, ФОП та приватних клієнтів. Повний пакет сертифікатів.</p>
+          </div>
+          <div class="trust-card">
+            <h3>Кошторис за 30 хвилин</h3>
+            <p>Надішліть специфікацію в Telegram — менеджер підготує точний прорахунок з оптовою знижкою.</p>
+          </div>
+        </div>
+
+        <div class="cta-box">
+          <div>
+            <h2>Потрібна консультація або оптовий прайс?</h2>
+            <p>Зв’яжіться з нашим відділом продажу — підберемо профіль, товщину металу та прорахуємо доставку прямо на ваш об’єкт.</p>
+          </div>
+          <button class="btn" style="background:#fff;color:var(--red);border-color:#fff;padding:13px 24px;" onclick="openOrderModal('Запит на оптовий прайс')">Отримати прорахунок →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div style="font-size:17px;font-weight:800;color:var(--ink);margin-bottom:8px;">ТОВ ВКП «ФАВОРИТБУД»</div>
+          <p>Профнастил, сендвіч-панелі, теплоізоляція Rockwool / Isover, водостічні системи Plastmo / Акведук та покрівельні роботи під ключ.</p>
+          <p style="margin-top:10px;color:var(--muted);">м. Київ, вул. Зоологічна / вул. Княжий Затон</p>
+        </div>
+        <div>
+          <h4>Відділ продажу</h4>
+          <a href="tel:+380971795061">+38 (097) 179-50-61 — Відділ продажу</a>
+          <a href="tel:+380985154157">+38 (098) 515-41-57 — Офіс</a>
+          <a href="tel:+380938150845">+38 (093) 815-08-45 — Менеджер</a>
+          <p style="margin-top:8px;color:var(--muted);">Пн–Пт: 09:00 – 18:00</p>
+        </div>
+        <div>
+          <h4>Варіанти дизайну (демо)</h4>
+          <a href="index.html">Варіант №1 — Світлий європейський</a>
+          <a href="v2.html">Варіант №2 — Темний індустріальний</a>
+          <a href="v3.html" style="color:var(--red);font-weight:700;">Варіант №3 — Світлий корпоративний (поточний)</a>
+        </div>
+      </div>
+      <div class="footer-bot">
+        <span>© 2026 ТОВ ВКП «ФАВОРИТБУД» — Демонстраційний концепт (Варіант №3)</span>
+        <span>Розроблено студією <strong style="color:var(--ink);">Bobr Studio</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="overlay cart-overlay" id="cartOverlay" onclick="if(event.target.id==='cartOverlay') closeCart()">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>Кошик замовлення</h3>
+        <button class="btn" style="padding:5px 10px;" onclick="closeCart()">✕</button>
+      </div>
+      <div class="drawer-body" id="cartItems"></div>
+      <div class="drawer-foot">
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin-bottom:14px;">
+          <span>Разом орієнтовно:</span>
+          <span id="cartTotal" style="font-family:'JetBrains Mono',monospace;">0 ₴</span>
+        </div>
+        <button class="btn btn-red" style="width:100%;padding:13px;" onclick="checkoutCart()">Оформити заявку →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Modal -->
+  <div class="overlay modal-overlay" id="orderOverlay" onclick="if(event.target.id==='orderOverlay') closeOrderModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <h3 id="orderModalTitle">Замовити прорахунок</h3>
+        <button class="btn" style="padding:5px 9px;" onclick="closeOrderModal()">✕</button>
+      </div>
+      <p>Залиште номер телефону — менеджер надішле точний кошторис у Telegram або Viber протягом 30 хвилин.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="field"><label>Ваше ім’я</label><input class="input" id="ordName" placeholder="Олександр" /></div>
+        <div class="field"><label>Телефон (Telegram / Viber) *</label><input class="input" id="ordPhone" placeholder="+38 (0__) ___-__-__" /></div>
+        <div class="field"><label>Деталі замовлення</label><textarea class="input" id="ordDetails" rows="3"></textarea></div>
+        <button class="btn btn-red" style="width:100%;padding:13px;" onclick="submitOrder()">Надіслати в Telegram →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Додано до кошика</div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 'ps8', cat: 'profnastil', catLabel: 'Профнастил', spec: 'ПС-8 · 0.45 мм', title: 'Профнастил стіновий ПС-8', desc: 'Для парканів, фасадів та підшивки. Порізка листів за вашим розміром.', price: 295, unit: '₴/м²', img: 'images/cat-profnastil.jpg' },
+      { id: 'pk20', cat: 'profnastil', catLabel: 'Профнастил', spec: 'ПК-20 · 0.50 мм', title: 'Профнастил покрівельний ПК-20', desc: 'Підвищена жорсткість хвилі для дахів, навісів та складів.', price: 355, unit: '₴/м²', img: 'images/cat-profnastil.jpg' },
+      { id: 'pk57', cat: 'profnastil', catLabel: 'Профнастил', spec: 'ПК-57 / ПК-75', title: 'Профнастил несучий ПК-57 / ПК-75', desc: 'Для промислових перекриттів, ангарів та великих прольотів.', price: 485, unit: '₴/м²', img: 'images/cat-profnastil.jpg' },
+      { id: 'sp60', cat: 'sandwich', catLabel: 'Сендвіч-панелі', spec: 'PIR/PUR · 60 мм', title: 'Сендвіч-панель PIR/PUR 60 мм', desc: 'Енергоефективна стінова панель для СТО, цехів і павільйонів.', price: 1230, unit: '₴/м²', img: 'images/cat-sandwich.jpg' },
+      { id: 'sp80', cat: 'sandwich', catLabel: 'Сендвіч-панелі', spec: 'Мінвата · 80 мм', title: 'Сендвіч-панель мінвата 80 мм', desc: 'Негорюча базальтова серцевина з високою шумоізоляцією.', price: 1200, unit: '₴/м²', img: 'images/cat-sandwich.jpg' },
+      { id: 'sp150', cat: 'sandwich', catLabel: 'Сендвіч-панелі', spec: 'PIR · 150–250 мм', title: 'Сендвіч-панель холодильна 150–250 мм', desc: 'Максимальне збереження холоду для морозильних камер та сховищ.', price: 1950, unit: '₴/м²', img: 'images/cat-sandwich.jpg' },
+      { id: 'ins1', cat: 'insulation', catLabel: 'Теплоізоляція', spec: 'ROCKWOOL / ISOVER', title: 'Утеплювач Rockwool / Isover', desc: 'Сертифіковані плити та рулони для дахів, перекриттів і фасадів.', price: 185, unit: '₴/м²', img: 'images/cat-roofing-works.jpg' },
+      { id: 'gut1', cat: 'gutters', catLabel: 'Водостоки', spec: 'PLASTMO / АКВЕДУК', title: 'Водостоки Plastmo та Акведук', desc: 'Пластикові (Польща) та металеві водостічні системи під ключ.', price: 240, unit: '₴/м.п.', img: 'images/cat-roofing-works.jpg' },
+      { id: 'trim1', cat: 'gutters', catLabel: 'Добірні елементи', spec: 'У колір RAL', title: 'Добірні планки та покрівельні саморізи', desc: 'Вітрові, карнизні, торцеві планки та кріплення в колір покрівлі.', price: 145, unit: '₴/шт', img: 'images/cat-profnastil.jpg' }
+    ];
+
+    let activeCat = 'all', calcMode = 'profnastil', cart = [];
+    const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₴';
+    const showToast = msg => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); };
+
+    function setCat(c) {
+      activeCat = c;
+      document.querySelectorAll('.cat-tab').forEach(b => b.classList.toggle('active', b.dataset.cat === c));
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById('catSearch').value.trim().toLowerCase();
+      const list = PRODUCTS.filter(p => (activeCat === 'all' || p.cat === activeCat) && (!q || (p.title + ' ' + p.spec + ' ' + p.desc).toLowerCase().includes(q)));
+      document.getElementById('productsGrid').innerHTML = list.map(p => `
+        <article class="prod-card">
+          <div class="prod-img-wrap">
+            <img src="${p.img}" alt="${p.title}" loading="lazy" />
+            <span class="red-corner-badge">${p.spec}</span>
+          </div>
+          <div class="prod-body">
+            <div class="prod-cat">${p.catLabel}</div>
+            <h3 class="prod-title">${p.title}</h3>
+            <p class="prod-desc">${p.desc}</p>
+            <div class="prod-foot">
+              <div class="prod-price">${fmt(p.price)} <span class="prod-unit">${p.unit}</span></div>
+              <button class="prod-add" onclick="addToCart('${p.id}')">У кошик →</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function setCalcMode(m) {
+      calcMode = m;
+      document.getElementById('modeProf').classList.toggle('active', m === 'profnastil');
+      document.getElementById('modeSand').classList.toggle('active', m === 'sandwich');
+      document.getElementById('calcProfFields').style.display = m === 'profnastil' ? 'grid' : 'none';
+      document.getElementById('calcSandFields').style.display = m === 'sandwich' ? 'grid' : 'none';
+      updateCalc();
+    }
+
+    function syncArea(v) {
+      const num = Math.max(10, Number(v) || 10);
+      document.getElementById('calcAreaRange').value = Math.min(1500, num);
+      document.getElementById('calcAreaNum').value = num;
+      document.getElementById('areaLabel').textContent = num + ' м²';
+      updateCalc();
+    }
+
+    function getCalcState() {
+      const area = Math.max(10, Number(document.getElementById('calcAreaNum').value) || 10);
+      let unitPrice = 0, matName = '';
+      if (calcMode === 'profnastil') {
+        const ps = document.getElementById('calcProfile'), ts = document.getElementById('calcMetalThick');
+        unitPrice = Number(ps.value) * Number(ts.value);
+        matName = ps.options[ps.selectedIndex].text.split('(')[0].trim() + ' · ' + ts.options[ts.selectedIndex].text.split('(')[0].trim();
+      } else {
+        const fs = document.getElementById('calcFiller'), ts = document.getElementById('calcSandThick');
+        unitPrice = Number(ts.value) * Number(fs.value);
+        matName = 'Сендвіч ' + fs.options[fs.selectedIndex].text.trim() + ' · ' + ts.options[ts.selectedIndex].text.trim();
+      }
+      let discount = area >= 500 ? 0.12 : (area >= 300 ? 0.07 : 0);
+      const discUnit = unitPrice * (1 - discount);
+      let total = discUnit * area;
+      const extras = [];
+      if (document.getElementById('optTrims').checked) { total *= 1.12; extras.push('добірні'); }
+      if (document.getElementById('optDelivery').checked) extras.push('доставка');
+      if (document.getElementById('optMount').checked) extras.push('монтаж');
+      return { area, unitPrice: discUnit, total, discount, matName, extras: extras.length ? extras.join(', ') : 'тільки матеріал' };
+    }
+
+    function updateCalc() {
+      const s = getCalcState();
+      document.getElementById('resTotal').textContent = fmt(s.total);
+      document.getElementById('resMatName').textContent = s.matName;
+      document.getElementById('resUnitPrice').textContent = fmt(s.unitPrice);
+      document.getElementById('resArea').textContent = s.area + ' м²';
+      document.getElementById('resExtras').textContent = s.extras;
+      document.getElementById('resDiscountWrap').innerHTML = s.discount > 0
+        ? `<span class="res-disc">Оптова знижка −${Math.round(s.discount * 100)}% врахована</span>`
+        : `<span style="display:block;text-align:center;font-size:12px;color:#7a8494;margin-top:4px;">Оптова знижка діє від 300 м²</span>`;
+    }
+
+    function sendCalcToOrder() {
+      const s = getCalcState();
+      openOrderModal('Розрахунок з калькулятора', `${s.matName}, ${s.area} м², ${s.extras}. Орієнтовно: ${fmt(s.total)}`);
+    }
+
+    function addToCart(id) {
+      const ex = cart.find(i => i.id === id);
+      if (ex) ex.qty += 10; else cart.push({ id, qty: 10 });
+      updateCartUI();
+      showToast('Додано до кошика (+10 од.)');
+    }
+    function changeQty(id, d) {
+      const it = cart.find(i => i.id === id);
+      if (!it) return;
+      it.qty += d;
+      if (it.qty <= 0) cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    }
+    function updateCartUI() {
+      document.getElementById('cartBadge').textContent = cart.length;
+      const box = document.getElementById('cartItems');
+      if (!cart.length) {
+        box.innerHTML = '<p style="color:#7a8494;text-align:center;margin-top:40px;">Кошик порожній. Додайте матеріали з каталогу.</p>';
+        document.getElementById('cartTotal').textContent = '0 ₴';
+        return;
+      }
+      let sum = 0;
+      box.innerHTML = cart.map(ci => {
+        const p = PRODUCTS.find(x => x.id === ci.id);
+        sum += p.price * ci.qty;
+        return `<div class="cart-row"><div><div style="font-weight:700;font-size:13.5px;">${p.title}</div><div style="font-size:12px;color:#7a8494;">${fmt(p.price)} × ${ci.qty}</div></div><div class="qty-box"><button onclick="changeQty('${ci.id}',-10)">−</button><span>${ci.qty}</span><button onclick="changeQty('${ci.id}',10)">+</button></div></div>`;
+      }).join('');
+      document.getElementById('cartTotal').textContent = fmt(sum);
+    }
+    const openCart = () => document.getElementById('cartOverlay').classList.add('open');
+    const closeCart = () => document.getElementById('cartOverlay').classList.remove('open');
+    function checkoutCart() {
+      if (!cart.length) { showToast('Спочатку додайте товари'); return; }
+      const txt = cart.map(ci => `${PRODUCTS.find(x => x.id === ci.id).title} — ${ci.qty} од.`).join('; ');
+      closeCart();
+      openOrderModal('Оформлення замовлення', txt + ' | Разом: ' + document.getElementById('cartTotal').textContent);
+    }
+    function openOrderModal(title, details = '') {
+      document.getElementById('orderModalTitle').textContent = title;
+      document.getElementById('ordDetails').value = details;
+      document.getElementById('orderOverlay').classList.add('open');
+    }
+    const closeOrderModal = () => document.getElementById('orderOverlay').classList.remove('open');
+    function submitOrder() {
+      if (!document.getElementById('ordPhone').value.trim()) { alert('Введіть номер телефону'); return; }
+      closeOrderModal();
+      showToast('✅ Заявку сформовано! (У робочій версії миттєво летить у Telegram)');
+      document.getElementById('ordPhone').value = '';
+    }
+
+    renderCatalog(); updateCalc(); updateCartUI();
+  </script>
+</body>
+</html>

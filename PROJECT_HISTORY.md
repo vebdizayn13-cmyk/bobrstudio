@@ -1,5 +1,22 @@
 # Project History — BOBR STUDIO
 
+## 2026-12-23 — High-Ticket Sales System, Cold-Calling CRM Prototype & FavoritBud 6-Style E-Commerce Showcase
+- **Sales Playbook & Cold-Calling System:**
+  - Created `client-sales-playbook.md` and printable 3-page A4 `client-sales-playbook.pdf` covering 3 high-ticket B2B niches (building materials, custom manufacturing, energy/engineering), Ukrainian Google Maps/Search queries, cold-call scripts, messenger follow-ups, and 3-tier pricing packages ($950 / $1500 / $2400 + $120–$150/mo retainer).
+  - Built standalone interactive `cold-calling-crm.html` prototype tailored to the 3 niches, 27 Ukrainian target cities + international markets (`UA/PL/EU/US`), separate links & multi-phone/messenger columns, CSV import/export, and built-in slide-out scripts & packages drawer.
+- **ТОВ ВКП «ФАВОРИТБУД» Interactive E-Commerce Demos (`public/demo/favoritbud/`):**
+  - Built 6 complete, responsive interactive store concepts (catalog with category filters & live cart drawer, Profnastil/Sandwich-Panel calculator with automatic −7%/−12% wholesale discounts, turnkey services, and Bento realized projects gallery):
+    - `index.html` — V1 Light European Minimalism
+    - `v2.html` — V2 Dark Graphite & Orange Industrial (Apex Ridge)
+    - `v3.html` — V3 Crisp White & Crimson Corporate (Lafarge)
+    - `v4.html` — V4 Sunlit Airy Light Premium with live looping video hero, frosted glass product cards, phone header & terracotta FavoritBud roof logo
+    - `v5.html` — V5 Deep Navy Architectural (SkyStructure) with live looping video hero, 3 frosted glass price cards, light refined calculator, phone header & sky-blue FavoritBud roof logo
+    - `v6.html` — V6 Portwal Industrial Editorial (warm concrete + carbon + `#F2561B`, live video hero, marquee ticker, hairline spec tables, riveted dark Spec Plate calculator & giant footer watermark)
+  - Live Demo URLs (Vercel):
+    - V5 (Recommended for FavoritBud): https://bobrstudio.vercel.app/demo/favoritbud/v5.html
+    - V4 (Light Sunny): https://bobrstudio.vercel.app/demo/favoritbud/v4.html
+    - V6 (Portwal Editorial): https://bobrstudio.vercel.app/demo/favoritbud/v6.html
+
 ## 2026-12-22 — Project History Rule & Documentation
 - Added `PROJECT_HISTORY.md` to track all releases, design iterations, and deployments before every push.
 

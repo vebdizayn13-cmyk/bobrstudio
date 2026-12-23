@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ФАВОРИТБУД — Магазин покрівельних матеріалів у Києві (Варіант №6)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f2ef;
+      --paper: #ffffff;
+      --carbon: #16181a;
+      --carbon-deep: #0c0d0e;
+      --ink: #121314;
+      --ink-2: #55595c;
+      --acc: #f2561b;
+      --acc-d: #d6440e;
+      --line: rgba(18, 19, 20, 0.14);
+      --line-dark: rgba(255, 255, 255, 0.15);
+      --r: 18px;
+      --max: 1320px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.52;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Demo top switcher */
+    .demo-bar {
+      background: var(--carbon-deep);
+      color: #8d9194;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .demo-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ver-nav { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .ver-nav a { color: #ff8c5f; text-decoration: none; font-weight: 700; }
+    .ver-nav a:hover { text-decoration: underline; }
+
+    /* Portwal Sticky Translucent Concrete Header (72px) */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(243, 242, 239, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 74px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .brand-tile {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--acc);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-word {
+      font-family: "Unbounded", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+    .brand-mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      color: var(--ink-2);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: background 0.14s, color 0.14s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { background: rgba(18, 19, 20, 0.07); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    /* Portwal Full-Pill Buttons (999px) */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s, border-color 0.14s, transform 0.14s;
+    }
+    .pill-btn:hover { transform: translateY(-1px); }
+    .pill-acc { background: var(--acc); color: #fff; }
+    .pill-acc:hover { background: var(--acc-d); }
+    .pill-ink { background: var(--ink); color: #fff; }
+    .pill-ink:hover { background: #2a2d30; }
+    .pill-outline { background: transparent; color: var(--ink); border-color: var(--line); }
+    .pill-outline:hover { border-color: var(--ink); }
+    .pill-glass {
+      background: rgba(255, 255, 255, 0.10);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+    }
+    .pill-glass:hover { background: rgba(255, 255, 255, 0.18); border-color: #fff; }
+    .cart-pill {
+      padding: 9px 15px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .cart-dot {
+      background: var(--acc);
+      color: #fff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Portwal Full-Bleed Carbon-Framed Hero Stage with Live Video */
+    .hero-stage {
+      position: relative;
+      background: var(--carbon-deep);
+      color: #fff;
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 0 38px;
+      overflow: hidden;
+    }
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(12, 13, 14, 0.52) 0%, rgba(12, 13, 14, 0.35) 40%, rgba(12, 13, 14, 0.88) 100%),
+        linear-gradient(90deg, rgba(12, 13, 14, 0.82) 0%, rgba(12, 13, 14, 0.45) 55%, rgba(12, 13, 14, 0.12) 100%);
+      pointer-events: none;
+    }
+    .hero-stage .wrap { position: relative; z-index: 2; width: 100%; }
+
+    .hero-stencils {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line-dark);
+      margin-bottom: 44px;
+    }
+    .stencil-plate {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(12, 13, 14, 0.5);
+    }
+
+    .hero-h1 {
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(44px, 6.2vw, 88px);
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin: 0 0 20px;
+      max-width: 960px;
+    }
+    .hero-h1 .acc { color: var(--acc); }
+    .hero-lead {
+      font-size: 17px;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 580px;
+      margin: 0 0 28px;
+    }
+    .hero-cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 42px;
+    }
+
+    /* Portwal Translucent Dark Pill Price Chips */
+    .price-chips {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 22px;
+      border-top: 1px solid var(--line-dark);
+    }
+    .p-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(12, 13, 14, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 9px 16px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .p-chip:hover { border-color: var(--acc); background: rgba(22, 24, 26, 0.92); }
+    .p-chip strong {
+      font-family: "JetBrains Mono", monospace;
+      color: var(--acc);
+      font-size: 13px;
+    }
+
+    /* Portwal Black Marquee Ticker */
+    .ticker {
+      background: var(--ink);
+      color: #fff;
+      padding: 13px 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .ticker-track {
+      display: flex;
+      gap: 28px;
+      white-space: nowrap;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+      font-family: "Oswald", sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .ticker-dot { color: var(--acc); }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Portwal 4-Column White Hairline Stats Strip (.nums) */
+    .nums {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .nums-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .num-cell {
+      padding: 32px 26px;
+      border-right: 1px solid var(--line);
+    }
+    .num-cell:last-child { border-right: none; }
+    .num-val {
+      font-family: "Unbounded", sans-serif;
+      font-size: clamp(24px, 2.8vw, 38px);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+    .num-val span { color: var(--acc); }
+    .num-cap {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--ink-2);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 8px;
+    }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .eyebrow-mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--acc);
+      margin-bottom: 10px;
+    }
+    .sec-h2 {
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(34px, 4.4vw, 62px);
+      font-weight: 700;
+      line-height: 0.94;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin: 0 0 28px;
+    }
+
+    /* Subtle Corrugated Steel Ribs Background (.ribs) */
+    .ribs-band {
+      background-color: var(--paper);
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 28px,
+        rgba(18, 19, 20, 0.025) 28px,
+        rgba(18, 19, 20, 0.025) 30px
+      );
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Section 01: Portwal Flat 18px Cards with Hairline <dl> Spec Tables */
+    .cat-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .cat-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px;
+    }
+    .cat-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .cat-pill.active { background: var(--ink); color: #fff; }
+    .cat-search {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      font-family: inherit;
+      font-size: 14px;
+      width: 260px;
+      outline: none;
+    }
+    .cat-search:focus { border-color: var(--acc); }
+
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .prod-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .prod-card:hover { border-color: var(--ink); transform: translateY(-2px); }
+    .prod-visual {
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(180deg, #e8e6e1 0%, #d6d3cb 100%);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .prod-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .prod-card:hover .prod-visual img { transform: scale(1.03); }
+    .prod-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--carbon);
+      color: #fff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    .prod-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .prod-title {
+      font-family: "Unbounded", sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      line-height: 1.3;
+    }
+    /* Signature Portwal Hairline <dl> Spec Table */
+    .spec-dl {
+      margin: 0 0 16px;
+      border-top: 1px solid var(--line);
+      flex: 1;
+    }
+    .spec-dl div {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .spec-dl dt { color: var(--ink-2); }
+    .spec-dl dd {
+      margin: 0;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .prod-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+    .prod-price {
+      font-family: "Unbounded", sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .prod-price span {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+    .prod-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Section 02: 4-Column Joined Hairline Process Boxes (.steps) */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .step-col {
+      padding: 28px 24px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step-col:last-child { border-right: none; }
+    .step-num {
+      font-family: "Unbounded", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--acc);
+      line-height: 1;
+    }
+    .step-col h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .step-col p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    /* Section 03: Signature Dark Carbon Spec Comparator & Calculator */
+    .carbon-band {
+      background: var(--carbon);
+      color: #fff;
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .carbon-band .sec-h2 { color: #fff; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .calc-left {
+      background: #1d2023;
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .calc-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--carbon-deep);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--line-dark);
+    }
+    .calc-tabs button {
+      padding: 10px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: #a9adb0;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .calc-tabs button.active { background: var(--acc); color: #fff; }
+    .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field label {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a9adb0;
+      margin-bottom: 6px;
+    }
+    .dark-input, .dark-select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line-dark);
+      background: var(--carbon-deep);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .dark-input:focus, .dark-select:focus { border-color: var(--acc); }
+    .range-row { display: flex; align-items: center; gap: 12px; }
+    .range-row input[type="range"] { flex: 1; accent-color: var(--acc); }
+    .checks { display: flex; gap: 16px; flex-wrap: wrap; }
+    .checks label { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; color: #e2e4e6; cursor: pointer; }
+    .checks input { accent-color: var(--acc); width: 16px; height: 16px; }
+
+    /* Portwal Riveted Metallic Spec Plate */
+    .spec-plate {
+      background: var(--carbon-deep);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--r);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+    }
+    .plate-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8d9194;
+      border-bottom: 1px solid var(--line-dark);
+      padding-bottom: 12px;
+    }
+    .plate-sum {
+      font-family: "Unbounded", sans-serif;
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 800;
+      color: #fff;
+      margin: 6px 0;
+    }
+    .plate-disc {
+      display: inline-block;
+      background: rgba(242, 86, 27, 0.2);
+      color: #ff9c75;
+      border: 1px solid rgba(242, 86, 27, 0.45);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .plate-dl {
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+      padding: 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13.5px;
+    }
+    .plate-row { display: flex; justify-content: space-between; color: #a9adb0; }
+    .plate-row strong { font-family: "JetBrains Mono", monospace; color: #fff; }
+
+    /* Section 04: 24px-Rounded Projects Showcase */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .proj-card {
+      position: relative;
+      min-height: 340px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--carbon);
+      display: flex;
+      align-items: flex-end;
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .proj-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .proj-card:hover img { transform: scale(1.04); }
+    .proj-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12,13,14,0.05) 0%, rgba(12,13,14,0.45) 50%, rgba(12,13,14,0.92) 100%);
+    }
+    .proj-content { position: relative; z-index: 2; padding: 26px 28px; color: #fff; width: 100%; }
+    .proj-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+    }
+    .proj-pill { background: var(--acc); color: #fff; padding: 4px 10px; border-radius: 999px; font-weight: 700; }
+    .proj-content h3 { font-family: "Unbounded", sans-serif; font-size: 18px; margin: 0 0 6px; line-height: 1.25; }
+    .proj-content p { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.8); }
+
+    /* Section 05: Portwal Dark-on-Light Contact Split (1fr 1.15fr) */
+    .contact-split {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .contact-form-card {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 24px;
+      padding: 32px;
+      border: 1px solid var(--line);
+    }
+    .contact-form-card h3 {
+      font-family: "Unbounded", sans-serif;
+      font-size: 19px;
+      margin: 0 0 6px;
+    }
+    .contact-form-card p { margin: 0 0 18px; font-size: 14px; color: var(--ink-2); }
+    .light-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .light-input:focus { border-color: var(--acc); background: #fff; }
+
+    /* Portwal Dark Carbon Footer + Oversized Watermark Wordmark */
+    footer {
+      background: var(--carbon);
+      color: #8d9194;
+      padding: 58px 0 18px;
+      overflow: hidden;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+    footer h4 {
+      font-family: "JetBrains Mono", monospace;
+      color: #fff;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0 0 14px;
+    }
+    footer a, footer p {
+      color: #a9adb0;
+      text-decoration: none;
+      font-size: 13.5px;
+      margin: 0 0 8px;
+      display: block;
+    }
+    footer a:hover { color: var(--acc); }
+    .footer-meta {
+      padding: 18px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+    }
+    .footer-watermark {
+      font-family: "Unbounded", sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 11vw, 9.5rem);
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: #25282b;
+      text-align: center;
+      user-select: none;
+      margin-top: 10px;
+      white-space: nowrap;
+    }
+
+    /* Cart Drawer */
+    .overlay { position: fixed; inset: 0; background: rgba(12, 13, 14, 0.7); display: none; z-index: 120; }
+    .overlay.open { display: flex; }
+    .cart-overlay { justify-content: flex-end; }
+    .drawer { background: var(--paper); width: 100%; max-width: 430px; height: 100vh; display: flex; flex-direction: column; }
+    .drawer-head { padding: 18px 22px; background: var(--carbon); color: #fff; display: flex; justify-content: space-between; align-items: center; }
+    .drawer-head h3 { margin: 0; font-family: "Unbounded", sans-serif; font-size: 16px; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+    .cart-row { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .qty-box { display: inline-flex; align-items: center; gap: 8px; background: var(--bg); padding: 4px 8px; border-radius: 999px; font-weight: 700; }
+    .qty-box button { border: none; background: #fff; width: 24px; height: 24px; border-radius: 999px; cursor: pointer; font-weight: 800; }
+    .drawer-foot { padding: 18px 22px; border-top: 1px solid var(--line); background: var(--bg); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--carbon);
+      color: #fff;
+      border: 1px solid var(--acc);
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .nums-grid, .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .num-cell:nth-child(2n), .step-col:nth-child(2n) { border-right: none; }
+      .num-cell, .step-col { border-bottom: 1px solid var(--line); }
+      .prod-grid { grid-template-columns: repeat(2, 1fr); }
+      .calc-grid, .contact-split { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      .nav-inner { height: 64px; gap: 8px; }
+      .brand-mono { display: none; }
+      .brand-word { font-size: 13.5px; }
+      .brand-tile { width: 32px; height: 32px; }
+      .cart-pill .cart-txt { display: none; }
+      .cart-pill { padding: 8px 11px; }
+      .nav-actions .phone-txt { display: none; }
+      .nav-actions .pill-acc { padding: 9px 11px; }
+      .nums-grid, .steps-grid, .prod-grid, .proj-grid, .f-grid, .footer-grid { grid-template-columns: 1fr; }
+      .num-cell, .step-col { border-right: none; }
+      .cat-search { width: 100%; }
+      .hero-stencils { flex-direction: column; align-items: flex-start; margin-bottom: 24px; }
+      .hero-stage { min-height: 520px; }
+      section { padding: 52px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-bar">
+    <div class="wrap demo-bar-inner">
+      <div><strong>ВАРІАНТ №6 (PORTWAL INDUSTRIAL EDITORIAL)</strong> · ТОВ ВКП «ФАВОРИТБУД» · Bobr Studio</div>
+      <div class="ver-nav">
+        <a href="v4.html">Варіант №4 (світлий)</a><span>·</span>
+        <a href="v5.html">Варіант №5 (темно-синій)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portwal Translucent Concrete Sticky Header -->
+  <header>
+    <div class="wrap nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-tile">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="square"><path d="M3 13L12 5l9 8"/><path d="M7 17l5-4 5 4"/></svg>
+        </div>
+        <div>
+          <div class="brand-word">ФАВОРИТБУД</div>
+          <div class="brand-mono">Покрівля · Склад Київ</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#catalog">Каталог</a>
+        <a href="#services">Послуги</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#projects">Об’єкти</a>
+        <a href="#contact">Контакти</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="pill-btn cart-pill" onclick="openCart()" aria-label="Кошик">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-txt">Кошик</span>
+          <span class="cart-dot" id="cartBadge">0</span>
+        </button>
+        <a href="tel:+380971795061" class="pill-btn pill-acc" aria-label="Зателефонувати">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="phone-txt">+38 (097) 179-50-61</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Portwal Full-Bleed Carbon-Framed Video Hero -->
+  <div class="hero-stage">
+    <video class="hero-video" autoplay muted loop playsinline poster="images/hero-roofing.jpg">
+      <source src="images/hero-bg.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-scrim"></div>
+
+    <div class="wrap">
+      <div class="hero-stencils">
+        <span>UA · КИЇВ · МАГАЗИН ПОКРІВЕЛЬНИХ МАТЕРІАЛІВ</span>
+        <span class="stencil-plate">ПС-8 — ПК-75 · PIR/PUR 60–250 ММ · ПДВ</span>
+      </div>
+
+      <h1 class="hero-h1">ПРОФНАСТИЛ І СЕНДВІЧ&#8209;ПАНЕЛІ <span class="acc">ЗІ СКЛАДУ В КИЄВІ</span></h1>
+      <p class="hero-lead">Виробляємо листи за вашими розмірами за 1–3 дні. Опт і роздріб з ПДВ, доставка на будмайданчики України та монтаж під ключ.</p>
+
+      <div class="hero-cta-row">
+        <a href="#calculator" class="pill-btn pill-acc">Розрахувати вартість →</a>
+        <a href="#catalog" class="pill-btn pill-glass">Відкрити каталог</a>
+      </div>
+
+      <div class="price-chips">
+        <a href="#catalog" class="p-chip" onclick="setCat('profnastil')"><span>ПС-8 / ПК-20</span><strong>від 295 ₴/м²</strong></a>
+        <a href="#catalog" class="p-chip" onclick="setCat('sandwich')"><span>Сендвіч PIR / Мінвата</span><strong>від 1 200 ₴/м²</strong></a>
+        <a href="#catalog" class="p-chip" onclick="setCat('insulation')"><span>Rockwool / Isover</span><strong>від 185 ₴/м²</strong></a>
+        <a href="#calculator" class="p-chip"><span>Опт від 500 м²</span><strong>знижка −12%</strong></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portwal Black Marquee Ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>ПОРІЗКА ПІД РОЗМІР</span><span class="ticker-dot">●</span>
+      <span>ПРОФНАСТИЛ ПС-8 — ПК-75</span><span class="ticker-dot">●</span>
+      <span>СЕНДВІЧ-ПАНЕЛІ 60–250 ММ</span><span class="ticker-dot">●</span>
+      <span>ДОСТАВКА НА ОБ’ЄКТ</span><span class="ticker-dot">●</span>
+      <span>ОПТ І РОЗДРІБ З ПДВ</span><span class="ticker-dot">●</span>
+      <span>МОНТАЖ ПІД КЛЮЧ</span><span class="ticker-dot">●</span>
+      <span>ПОРІЗКА ПІД РОЗМІР</span><span class="ticker-dot">●</span>
+      <span>ПРОФНАСТИЛ ПС-8 — ПК-75</span><span class="ticker-dot">●</span>
+      <span>СЕНДВІЧ-ПАНЕЛІ 60–250 ММ</span><span class="ticker-dot">●</span>
+      <span>ДОСТАВКА НА ОБ’ЄКТ</span><span class="ticker-dot">●</span>
+      <span>ОПТ І РОЗДРІБ З ПДВ</span><span class="ticker-dot">●</span>
+      <span>МОНТАЖ ПІД КЛЮЧ</span><span class="ticker-dot">●</span>
+    </div>
+  </div>
+
+  <!-- Portwal 4-Column White Hairline Stats Strip (.nums) -->
+  <div class="nums">
+    <div class="wrap" style="padding:0;">
+      <div class="nums-grid">
+        <div class="num-cell">
+          <div class="num-val">1–3 <span>дні</span></div>
+          <div class="num-cap">Виготовлення листів під розмір</div>
+        </div>
+        <div class="num-cell">
+          <div class="num-val">30 <span>хв</span></div>
+          <div class="num-cap">Швидкий прорахунок кошторису</div>
+        </div>
+        <div class="num-cell">
+          <div class="num-val">−12<span>%</span></div>
+          <div class="num-cap">Оптова знижка від 500 м²</div>
+        </div>
+        <div class="num-cell">
+          <div class="num-val">100<span>%</span></div>
+          <div class="num-cap">Сертифікати та робота з ПДВ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 01 — Catalog -->
+    <section id="catalog">
+      <div class="wrap">
+        <div class="eyebrow-mono">01 — Каталог продукції</div>
+        <h2 class="sec-h2">ПОКРІВЕЛЬНІ ТА ФАСАДНІ МАТЕРІАЛИ</h2>
+
+        <div class="cat-controls">
+          <div class="cat-pills">
+            <button class="cat-pill active" data-cat="all" onclick="setCat('all')">Усі товари</button>
+            <button class="cat-pill" data-cat="profnastil" onclick="setCat('profnastil')">Профнастил</button>
+            <button class="cat-pill" data-cat="sandwich" onclick="setCat('sandwich')">Сендвіч-панелі</button>
+            <button class="cat-pill" data-cat="insulation" onclick="setCat('insulation')">Утеплювачі</button>
+            <button class="cat-pill" data-cat="gutters" onclick="setCat('gutters')">Водостоки і добірні</button>
+          </div>
+          <input class="cat-search" id="catSearch" placeholder="Пошук: ПС-8, PIR, Rockwool..." oninput="renderCatalog()" />
+        </div>
+
+        <div class="prod-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 02 — Services (White Corrugated .ribs Band + Joined 4-Col Boxes) -->
+    <section id="services" class="ribs-band">
+      <div class="wrap">
+        <div class="eyebrow-mono">02 — Повний цикл робіт</div>
+        <h2 class="sec-h2">ПОСТАЧАННЯ, ЛОГІСТИКА ТА МОНТАЖ</h2>
+
+        <div class="steps-grid">
+          <div class="step-col">
+            <div class="step-num">01</div>
+            <h3>Виробництво під розмір</h3>
+            <p>Прокатка профнастилу ПС-8 — ПК-75 та нарізка сендвіч-панелей точно за вашими кресленнями — мінімум відходів.</p>
+          </div>
+          <div class="step-col">
+            <div class="step-num">02</div>
+            <h3>Комплектація і доставка</h3>
+            <p>Збираємо повний комплект (метал, утеплювач, водостоки, саморізи) і доставляємо спецтранспортом на об’єкт.</p>
+          </div>
+          <div class="step-col">
+            <div class="step-num">03</div>
+            <h3>Покрівельні роботи</h3>
+            <p>Власні монтажні бригади виконують влаштування та ремонт дахів будь-якої складності з гарантією.</p>
+          </div>
+          <div class="step-col">
+            <div class="step-num">04</div>
+            <h3>Ангари, склади й паркани</h3>
+            <p>Швидке зведення промислових споруд із сендвіч-панелей та встановлення парканів із профнастилу під ключ.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — Dark Carbon Interactive Calculator & Spec Plate -->
+    <section id="calculator" class="carbon-band">
+      <div class="wrap">
+        <div class="eyebrow-mono">03 — Калькулятор і специфікація</div>
+        <h2 class="sec-h2">ОНЛАЙН-ПРОРАХУНОК ЗА 15 СЕКУНД</h2>
+
+        <div class="calc-grid">
+          <div class="calc-left">
+            <div class="calc-tabs">
+              <button class="active" id="modeProf" onclick="setCalcMode('profnastil')">Профнастил (ПС / ПК)</button>
+              <button id="modeSand" onclick="setCalcMode('sandwich')">Сендвіч-панелі</button>
+            </div>
+
+            <div class="f-grid" id="calcProfFields">
+              <div class="field">
+                <label>Тип профілю</label>
+                <select class="dark-select" id="calcProfile" onchange="updateCalc()">
+                  <option value="295">Стіновий ПС-8</option>
+                  <option value="315">Універсальний ПС-10 / ПС-15</option>
+                  <option value="355" selected>Покрівельний ПК-20</option>
+                  <option value="420">Несучий ПК-35 / ПК-45</option>
+                  <option value="485">Промисловий ПК-57 / ПК-75</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Товщина сталі</label>
+                <select class="dark-select" id="calcMetalThick" onchange="updateCalc()">
+                  <option value="0.92">0.40 мм</option>
+                  <option value="1.0" selected>0.45 мм (стандарт)</option>
+                  <option value="1.12">0.50 мм (посилений)</option>
+                  <option value="1.38">0.70 мм (промисловий)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="f-grid" id="calcSandFields" style="display:none;">
+              <div class="field">
+                <label>Наповнювач</label>
+                <select class="dark-select" id="calcFiller" onchange="updateCalc()">
+                  <option value="1.03">PIR / PUR</option>
+                  <option value="1.0" selected>Мінеральна вата</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Товщина панелі</label>
+                <select class="dark-select" id="calcSandThick" onchange="updateCalc()">
+                  <option value="1195">60 мм</option>
+                  <option value="1260" selected>80 мм</option>
+                  <option value="1450">100 мм</option>
+                  <option value="1620">120 мм</option>
+                  <option value="1890">150 мм</option>
+                  <option value="2390">200–250 мм</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Площа об’єкта: <strong id="areaLabel" style="color:var(--acc);">300 м²</strong></label>
+              <div class="range-row">
+                <input type="range" id="calcAreaRange" min="20" max="1500" step="10" value="300" oninput="syncArea(this.value)" />
+                <input type="number" class="dark-input" id="calcAreaNum" value="300" style="width:105px;" oninput="syncArea(this.value)" />
+              </div>
+            </div>
+
+            <div class="checks">
+              <label><input type="checkbox" id="optTrims" checked onchange="updateCalc()" /> Добірні елементи (+12%)</label>
+              <label><input type="checkbox" id="optDelivery" onchange="updateCalc()" /> Доставка на об’єкт</label>
+              <label><input type="checkbox" id="optMount" onchange="updateCalc()" /> Монтаж під ключ</label>
+            </div>
+          </div>
+
+          <div class="spec-plate">
+            <div>
+              <div class="plate-head"><span>SPEC PLATE · FAVORITBUD</span><span>UA / ПДВ</span></div>
+              <div class="plate-sum" id="resTotal">110 929 ₴</div>
+              <div id="resDiscountWrap"></div>
+            </div>
+            <div class="plate-dl">
+              <div class="plate-row"><span>Матеріал</span><strong id="resMatName">ПК-20 · 0.45 мм</strong></div>
+              <div class="plate-row"><span>Ціна за 1 м²</span><strong id="resUnitPrice">330 ₴</strong></div>
+              <div class="plate-row"><span>Площа</span><strong id="resArea">300 м²</strong></div>
+              <div class="plate-row"><span>Комплектація</span><strong id="resExtras">добірні</strong></div>
+            </div>
+            <button class="pill-btn pill-acc" style="width:100%;padding:14px;" onclick="scrollToContactWithCalc()">Надіслати розрахунок у Telegram →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — Realized Projects (24px Rounded Cards) -->
+    <section id="projects">
+      <div class="wrap">
+        <div class="eyebrow-mono">04 — Реалізовані об’єкти</div>
+        <h2 class="sec-h2">ПРИКЛАДИ ЗАСТОСУВАННЯ МАТЕРІАЛІВ</h2>
+
+        <div class="proj-grid">
+          <article class="proj-card" onclick="scrollToContactWithText('Цікавить покрівля котеджу ПК-20 RAL 7024')">
+            <img src="images/hero-dark-roof.jpg" alt="Покрівля котеджу ПК-20" loading="lazy" />
+            <div class="proj-scrim"></div>
+            <div class="proj-content">
+              <div class="proj-meta"><span class="proj-pill">ПК-20 · RAL 7024</span><span>Київська обл. · 260 м²</span></div>
+              <h3>Покрівля сучасного котеджу під ключ</h3>
+              <p>Порізка листів ПК-20 0.50 мм під точну довжину скатів, Rockwool 200 мм та водостік Plastmo.</p>
+            </div>
+          </article>
+
+          <article class="proj-card" onclick="scrollToContactWithText('Цікавить поставка сендвіч-панелей PIR 100 мм для складу')">
+            <img src="images/cat-sandwich.jpg" alt="Логістичний склад із сендвіч-панелей" loading="lazy" />
+            <div class="proj-scrim"></div>
+            <div class="proj-content">
+              <div class="proj-meta"><span class="proj-pill">СЕНДВІЧ PIR 100 ММ</span><span>Київ · 1 240 м²</span></div>
+              <h3>Логістичний склад і фасад</h3>
+              <p>Оптова поставка стінових сендвіч-панелей PIR/PUR та несучого ПК-57 з монтажем.</p>
+            </div>
+          </article>
+
+          <article class="proj-card" onclick="scrollToContactWithText('Потрібен прорахунок утеплення та заміни покрівлі')">
+            <img src="images/cat-roofing-works.jpg" alt="Утеплення та заміна покрівлі" loading="lazy" />
+            <div class="proj-scrim"></div>
+            <div class="proj-content">
+              <div class="proj-meta"><span class="proj-pill">ISOVER + АКВЕДУК</span><span>Бровари · 480 м²</span></div>
+              <h3>Утеплення та реконструкція даху</h3>
+              <p>Паро- та гідроізоляція, мінеральна вата Isover і металевий водостік Акведук.</p>
+            </div>
+          </article>
+
+          <article class="proj-card" onclick="scrollToContactWithText('Цікавить паркан із профнастилу ПС-8')">
+            <img src="images/cat-profnastil.jpg" alt="Огорожа території ПС-8" loading="lazy" />
+            <div class="proj-scrim"></div>
+            <div class="proj-content">
+              <div class="proj-meta"><span class="proj-pill">ПАРКАН · ПС-8</span><span>Ірпінь / Буча · 145 м.п.</span></div>
+              <h3>Огорожа виробничої ділянки за 4 дні</h3>
+              <p>Профнастил ПС-8 0.45 мм, профільна труба, планки та саморізи у колір RAL.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — Portwal Dark Carbon Contact Split (Dark Info Left + White 24px Form Card Right) -->
+    <section id="contact" class="carbon-band" style="border-bottom:none;">
+      <div class="wrap contact-split">
+        <div>
+          <div class="eyebrow-mono">05 — Відділ продажу · Київ</div>
+          <h2 class="sec-h2" style="margin-bottom:18px;">ОТРИМАЙТЕ КОШТОРИС ЗА 30 ХВИЛИН</h2>
+          <p style="color:#a9adb0;margin:0 0 26px;max-width:460px;">Надішліть розміри або специфікацію — менеджер підбере профіль, прорахує оптову знижку з ПДВ та організує доставку прямо на ваш об’єкт.</p>
+          <div style="display:flex;flex-direction:column;gap:10px;font-family:'JetBrains Mono',monospace;font-size:14px;">
+            <a href="tel:+380971795061" style="color:#fff;text-decoration:none;font-weight:700;">+38 (097) 179-50-61 — Відділ продажу</a>
+            <a href="tel:+380985154157" style="color:#a9adb0;text-decoration:none;">+38 (098) 515-41-57 — Офіс</a>
+            <span style="color:#8d9194;">Пн–Пт: 09:00–18:00 · м. Київ, вул. Зоологічна / Княжий Затон</span>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <h3>Швидка заявка на прорахунок</h3>
+          <p>Відправимо готовий кошторис у Telegram або Viber.</p>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <input class="light-input" id="ordName" placeholder="Ваше ім’я" />
+            <input class="light-input" id="ordPhone" placeholder="Телефон (Telegram / Viber) *" />
+            <textarea class="light-input" id="ordDetails" rows="3" placeholder="Вкажіть матеріал, площу або коментар..."></textarea>
+            <button class="pill-btn pill-acc" style="width:100%;padding:14px;" onclick="submitOrder()">Надіслати заявку в Telegram →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Portwal Carbon Footer with Giant Low-Contrast Watermark Wordmark -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <img src="images/favoritbud-roof-terracotta.png" alt="ФАВОРИТБУД" style="height:24px;width:auto;" />
+            <strong style="color:#fff;font-family:'Unbounded',sans-serif;font-size:15px;">ФАВОРИТБУД</strong>
+          </div>
+          <p>Магазин покрівельних матеріалів у Києві: профнастил ПС-8..ПК-75, сендвіч-панелі 60–250 мм, утеплювачі Rockwool / Isover та монтаж під ключ.</p>
+        </div>
+        <div>
+          <h4>Каталог</h4>
+          <a href="#catalog" onclick="setCat('profnastil')">Профнастил ПС / ПК</a>
+          <a href="#catalog" onclick="setCat('sandwich')">Сендвіч-панелі PIR / Мінвата</a>
+          <a href="#catalog" onclick="setCat('insulation')">Теплоізоляція</a>
+          <a href="#catalog" onclick="setCat('gutters')">Водостоки та добірні</a>
+        </div>
+        <div>
+          <h4>Контакти</h4>
+          <a href="tel:+380971795061">+38 (097) 179-50-61</a>
+          <a href="tel:+380985154157">+38 (098) 515-41-57</a>
+          <a href="tel:+380938150845">+38 (093) 815-08-45</a>
+        </div>
+        <div>
+          <h4>Усі 6 варіантів</h4>
+          <a href="index.html">Варіант №1 — Мінімалізм</a>
+          <a href="v2.html">Варіант №2 — Apex Ridge</a>
+          <a href="v3.html">Варіант №3 — Lafarge</a>
+          <a href="v4.html">Варіант №4 — Світлий сонячний</a>
+          <a href="v5.html">Варіант №5 — Темно-синій</a>
+          <a href="v6.html" style="color:var(--acc);font-weight:700;">Варіант №6 — Portwal (поточний)</a>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>© 2026 ТОВ ВКП «ФАВОРИТБУД» · БУДУЄМО МАЙБУТНЄ РАЗОМ</span>
+        <span>ДЕМО-КОНЦЕПТ · BOBR STUDIO</span>
+      </div>
+
+      <div class="footer-watermark" aria-hidden="true">ФАВОРИТБУД</div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="overlay cart-overlay" id="cartOverlay" onclick="if(event.target.id==='cartOverlay') closeCart()">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>Кошик</h3>
+        <button class="pill-btn pill-glass" style="padding:5px 12px;" onclick="closeCart()">✕</button>
+      </div>
+      <div class="drawer-body" id="cartItems"></div>
+      <div class="drawer-foot">
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin-bottom:14px;">
+          <span>Разом орієнтовно:</span>
+          <span id="cartTotal" style="font-family:'JetBrains Mono',monospace;">0 ₴</span>
+        </div>
+        <button class="pill-btn pill-acc" style="width:100%;padding:13px;" onclick="checkoutCart()">Оформити заявку →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Додано до кошика</div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 'ps8', cat: 'profnastil', spec: 'ПС-8 · 0.45 ММ', title: 'Профнастил стіновий ПС-8', rows: [['Товщина сталі', '0.40–0.50 мм'], ['Призначення', 'Паркан / Фасад'], ['Порізка', 'Під розмір']], price: 295, unit: '₴/м²', img: 'images/cat-profnastil.jpg' },
+      { id: 'pk20', cat: 'profnastil', spec: 'ПК-20 · 0.50 ММ', title: 'Профнастил покрівельний ПК-20', rows: [['Висота хвилі', '20 мм'], ['Покриття', 'Цинк / RAL'], ['Наявність', 'Склад Київ']], price: 355, unit: '₴/м²', img: 'images/cat-profnastil.jpg' },
+      { id: 'pk57', cat: 'profnastil', spec: 'ПК-57 / ПК-75', title: 'Профнастил несучий ПК-57 / ПК-75', rows: [['Товщина сталі', 'до 0.80 мм'], ['Призначення', 'Ангари / Склади'], ['Опт', 'від 300 м²']], price: 485, unit: '₴/м²', img: 'images/cat-profnastil.jpg' },
+      { id: 'sp60', cat: 'sandwich', spec: 'PIR/PUR · 60 ММ', title: 'Сендвіч-панель PIR/PUR 60 мм', rows: [['Наповнювач', 'PIR / PUR'], ['Товщина', '60 мм · Тип S'], ['Монтаж', 'Замок Z-Lock']], price: 1230, unit: '₴/м²', img: 'images/cat-sandwich.jpg' },
+      { id: 'sp80', cat: 'sandwich', spec: 'МІНВАТА · 80 ММ', title: 'Сендвіч-панель мінвата 80 мм', rows: [['Наповнювач', 'Базальтова вата'], ['Товщина', '80 мм · Тип V'], ['Вогнестійкість', 'Негорюча']], price: 1200, unit: '₴/м²', img: 'images/cat-sandwich.jpg' },
+      { id: 'sp150', cat: 'sandwich', spec: 'PIR · 150–250 ММ', title: 'Холодильна панель PIR 150–250 мм', rows: [['Товщина', '150–250 мм'], ['Застосування', 'Холодильні камери'], ['Термін', '5–10 днів']], price: 1950, unit: '₴/м²', img: 'images/cat-sandwich.jpg' },
+      { id: 'ins1', cat: 'insulation', spec: 'ROCKWOOL / ISOVER', title: 'Теплоізоляція Rockwool / Isover', rows: [['Формат', 'Плити / Рулони'], ['Застосування', 'Дах / Фасад'], ['Сертифікат', 'Офіційний']], price: 185, unit: '₴/м²', img: 'images/cat-roofing-works.jpg' },
+      { id: 'gut1', cat: 'gutters', spec: 'PLASTMO / АКВЕДУК', title: 'Водостоки Plastmo та Акведук', rows: [['Матеріал', 'ПВХ / Метал'], ['Виробник', 'Польща / UA'], ['Комплектація', 'Під ключ']], price: 240, unit: '₴/м.п.', img: 'images/cat-roofing-works.jpg' },
+      { id: 'trim1', cat: 'gutters', spec: 'У КОЛІР RAL', title: 'Добірні планки та саморізи', rows: [['Види', 'Вітрові / Ковзани'], ['Виготовлення', 'Гнуття під розмір'], ['Кріплення', 'В колір RAL']], price: 145, unit: '₴/шт', img: 'images/cat-profnastil.jpg' }
+    ];
+
+    let activeCat = 'all', calcMode = 'profnastil', cart = [];
+    const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₴';
+    const showToast = msg => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); };
+
+    function setCat(c) {
+      activeCat = c;
+      document.querySelectorAll('.cat-pill').forEach(b => b.classList.toggle('active', b.dataset.cat === c));
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById('catSearch').value.trim().toLowerCase();
+      const list = PRODUCTS.filter(p => (activeCat === 'all' || p.cat === activeCat) && (!q || (p.title + ' ' + p.spec).toLowerCase().includes(q)));
+      document.getElementById('productsGrid').innerHTML = list.map(p => `
+        <article class="prod-card">
+          <div class="prod-visual">
+            <img src="${p.img}" alt="${p.title}" loading="lazy" />
+            <span class="prod-tag">${p.spec}</span>
+          </div>
+          <div class="prod-body">
+            <h3 class="prod-title">${p.title}</h3>
+            <dl class="spec-dl">
+              ${p.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
+            </dl>
+            <div class="prod-price-row">
+              <div class="prod-price">${fmt(p.price)} <span>${p.unit}</span></div>
+            </div>
+            <div class="prod-btns">
+              <button class="pill-btn pill-ink" style="padding:9px 12px;font-size:13px;" onclick="addToCart('${p.id}')">У кошик</button>
+              <button class="pill-btn pill-outline" style="padding:9px 12px;font-size:13px;" onclick="scrollToContactWithText('Цікавить: ${p.title}')">Прорахунок</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function setCalcMode(m) {
+      calcMode = m;
+      document.getElementById('modeProf').classList.toggle('active', m === 'profnastil');
+      document.getElementById('modeSand').classList.toggle('active', m === 'sandwich');
+      document.getElementById('calcProfFields').style.display = m === 'profnastil' ? 'grid' : 'none';
+      document.getElementById('calcSandFields').style.display = m === 'sandwich' ? 'grid' : 'none';
+      updateCalc();
+    }
+    function syncArea(v) {
+      const num = Math.max(10, Number(v) || 10);
+      document.getElementById('calcAreaRange').value = Math.min(1500, num);
+      document.getElementById('calcAreaNum').value = num;
+      document.getElementById('areaLabel').textContent = num + ' м²';
+      updateCalc();
+    }
+    function getCalcState() {
+      const area = Math.max(10, Number(document.getElementById('calcAreaNum').value) || 10);
+      let unitPrice = 0, matName = '';
+      if (calcMode === 'profnastil') {
+        const ps = document.getElementById('calcProfile'), ts = document.getElementById('calcMetalThick');
+        unitPrice = Number(ps.value) * Number(ts.value);
+        matName = ps.options[ps.selectedIndex].text.trim() + ' · ' + ts.options[ts.selectedIndex].text.split('(')[0].trim();
+      } else {
+        const fs = document.getElementById('calcFiller'), ts = document.getElementById('calcSandThick');
+        unitPrice = Number(ts.value) * Number(fs.value);
+        matName = 'Сендвіч ' + fs.options[fs.selectedIndex].text.trim() + ' · ' + ts.options[ts.selectedIndex].text.trim();
+      }
+      let discount = area >= 500 ? 0.12 : (area >= 300 ? 0.07 : 0);
+      const discUnit = unitPrice * (1 - discount);
+      let total = discUnit * area;
+      const extras = [];
+      if (document.getElementById('optTrims').checked) { total *= 1.12; extras.push('добірні'); }
+      if (document.getElementById('optDelivery').checked) extras.push('доставка');
+      if (document.getElementById('optMount').checked) extras.push('монтаж');
+      return { area, unitPrice: discUnit, total, discount, matName, extras: extras.length ? extras.join(', ') : 'тільки матеріал' };
+    }
+    function updateCalc() {
+      const s = getCalcState();
+      document.getElementById('resTotal').textContent = fmt(s.total);
+      document.getElementById('resMatName').textContent = s.matName;
+      document.getElementById('resUnitPrice').textContent = fmt(s.unitPrice);
+      document.getElementById('resArea').textContent = s.area + ' м²';
+      document.getElementById('resExtras').textContent = s.extras;
+      document.getElementById('resDiscountWrap').innerHTML = s.discount > 0
+        ? `<span class="plate-disc">ОПТОВА ЗНИЖКА −${Math.round(s.discount * 100)}% ВРАХОВАНА</span>`
+        : `<span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#8d9194;">ОПТОВА ЗНИЖКА ВІД 300 М²</span>`;
+    }
+    function scrollToContactWithText(txt) {
+      document.getElementById('ordDetails').value = txt;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('ordPhone').focus();
+    }
+    function scrollToContactWithCalc() {
+      const s = getCalcState();
+      scrollToContactWithText(`Розрахунок: ${s.matName}, ${s.area} м², ${s.extras}. Орієнтовно: ${fmt(s.total)}`);
+    }
+
+    function addToCart(id) {
+      const ex = cart.find(i => i.id === id);
+      if (ex) ex.qty += 10; else cart.push({ id, qty: 10 });
+      updateCartUI();
+      showToast('Додано до кошика (+10 од.)');
+    }
+    function changeQty(id, d) {
+      const it = cart.find(i => i.id === id);
+      if (!it) return;
+      it.qty += d;
+      if (it.qty <= 0) cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    }
+    function updateCartUI() {
+      document.getElementById('cartBadge').textContent = cart.length;
+      const box = document.getElementById('cartItems');
+      if (!cart.length) {
+        box.innerHTML = '<p style="color:#55595c;text-align:center;margin-top:40px;">Кошик порожній. Додайте матеріали з каталогу.</p>';
+        document.getElementById('cartTotal').textContent = '0 ₴';
+        return;
+      }
+      let sum = 0;
+      box.innerHTML = cart.map(ci => {
+        const p = PRODUCTS.find(x => x.id === ci.id);
+        sum += p.price * ci.qty;
+        return `<div class="cart-row"><div><div style="font-weight:700;font-size:13.5px;">${p.title}</div><div style="font-size:12px;color:#55595c;">${fmt(p.price)} × ${ci.qty}</div></div><div class="qty-box"><button onclick="changeQty('${ci.id}',-10)">−</button><span>${ci.qty}</span><button onclick="changeQty('${ci.id}',10)">+</button></div></div>`;
+      }).join('');
+      document.getElementById('cartTotal').textContent = fmt(sum);
+    }
+    const openCart = () => document.getElementById('cartOverlay').classList.add('open');
+    const closeCart = () => document.getElementById('cartOverlay').classList.remove('open');
+    function checkoutCart() {
+      if (!cart.length) { showToast('Спочатку додайте товари'); return; }
+      const txt = cart.map(ci => `${PRODUCTS.find(x => x.id === ci.id).title} — ${ci.qty} од.`).join('; ');
+      closeCart();
+      scrollToContactWithText(txt + ' | Разом: ' + document.getElementById('cartTotal').textContent);
+    }
+    function submitOrder() {
+      if (!document.getElementById('ordPhone').value.trim()) { alert('Введіть номер телефону'); return; }
+      showToast('✅ Заявку сформовано! (У робочій версії миттєво летить у Telegram)');
+      document.getElementById('ordPhone').value = '';
+    }
+
+    renderCatalog(); updateCalc(); updateCartUI();
+  </script>
+</body>
+</html>
