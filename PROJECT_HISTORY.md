@@ -12,6 +12,7 @@
     - `v4.html` — V4 Sunlit Airy Light Premium with live looping video hero, frosted glass product cards, phone header & terracotta FavoritBud roof logo
     - `v5.html` — V5 Deep Navy Architectural (SkyStructure) with live looping video hero, 3 frosted glass price cards, light refined calculator, phone header & sky-blue FavoritBud roof logo
     - `v6.html` — V6 Portwal Industrial Editorial (warm concrete + carbon + `#F2561B`, live video hero, marquee ticker, hairline spec tables, riveted dark Spec Plate calculator & giant footer watermark)
+  - Cleaned footer columns on `v4.html`, `v5.html`, and `v6.html` to show real site navigation instead of internal demo version links.
   - Live Demo URLs (Vercel):
     - V5 (Recommended for FavoritBud): https://bobrstudio.vercel.app/demo/favoritbud/v5.html
     - V4 (Light Sunny): https://bobrstudio.vercel.app/demo/favoritbud/v4.html
