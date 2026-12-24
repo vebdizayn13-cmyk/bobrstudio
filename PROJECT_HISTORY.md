@@ -6,6 +6,7 @@
   - `favoritbud-navy` (`v5.html` — Deep Navy Corporate).
   - `favoritbud-sunlit` (`v4.html` — Sunlit Modern Light UI).
 - Verified clean Next.js production build (`118/118` static pages generated, zero TypeScript/ESLint errors).
+- Fixed `src/components/LiveSitePreview.tsx` so portfolio and home-page live site previews automatically mount via `IntersectionObserver` instead of staying stuck on the dark placeholder.
 - Deployed to Vercel production: https://bobrstudio.vercel.app
 
 ## 2026-12-23 — High-Ticket Sales System, Cold-Calling CRM Prototype & FavoritBud 6-Style E-Commerce Showcase
