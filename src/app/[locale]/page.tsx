@@ -10,6 +10,7 @@ import { Footer } from "@/components/Footer";
 import { LiveSitePreview } from "@/components/LiveSitePreview";
 import { HeroInteractiveSection } from "@/components/HeroInteractiveSection";
 import { HeroScrollWrapper } from "@/components/HeroScrollWrapper";
+import { SituationSwitcherSection } from "@/components/SituationSwitcherSection";
 import { WhyNextjsSection } from "@/components/WhyNextjsSection";
 import { PackagesAndRetainerSection } from "@/components/PackagesAndRetainerSection";
 import { FaqSection } from "@/components/FaqSection";
@@ -67,6 +68,9 @@ export default async function HomePage({
                 ))}
               </div>
             </div>
+
+            {/* 01b Choose Your Situation -> 4 Dedicated Google Ads Segment Pages */}
+            <SituationSwitcherSection locale={typedLocale} basePath={base} />
 
             {/* 02 Services Rows (S01–S06 with left vertical coral line) */}
             <div id="services" className="mt-20 sm:mt-28">

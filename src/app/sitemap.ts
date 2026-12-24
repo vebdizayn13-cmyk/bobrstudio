@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { LOCALES } from "@/lib/i18n";
 import { CASE_STUDIES } from "@/data/cases";
 import { BLOG_ARTICLES } from "@/data/blog";
+import { SERVICE_SEGMENTS } from "@/data/segments";
 import { SITE } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -36,6 +37,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.8,
       }
     );
+
+    for (const seg of SERVICE_SEGMENTS) {
+      entries.push({
+        url: `${SITE.siteUrl}/${locale}/services/${seg.slug}`,
+        lastModified: now,
+        changeFrequency: "weekly",
+        priority: 0.9,
+      });
+    }
 
     for (const c of CASE_STUDIES) {
       entries.push({

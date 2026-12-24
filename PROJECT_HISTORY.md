@@ -1,5 +1,14 @@
 # Project History — BOBR STUDIO
 
+## 2026-12-25 — 4 Dedicated Google Ads / SEO Segment Landing Pages & Scenario Switcher
+- Added 4 targeted landing pages (`/[locale]/services/[slug]` + short `/services/[slug]` redirects for Google Ads) with tailored offers, pain/solution cards, deliverables, relevant live cases, and individual OpenGraph metadata:
+  - `/uk/services/business` — Сайт для локального бізнесу (Instagram → Google за 14 днів)
+  - `/uk/services/redesign` — Редизайн старого сайту (переїзд з WordPress/Tilda на Next.js зі збереженням SEO + аудит втрат)
+  - `/uk/services/landing` — Швидкий лендінг на старті (упаковка за 7–10 днів від $600)
+  - `/uk/services/ecommerce` — Інтернет-магазин під ключ ($1 500–$2 500 під SEO та Google Shopping)
+- Added **"З чим ви прийшли сьогодні?" (`SituationSwitcherSection.tsx`)** 4-card scenario navigator on the Homepage.
+- Added all 4 segment landing pages across all 7 languages to `src/app/sitemap.ts`.
+
 ## 2026-12-25 — Strategic Conversion Upgrade (Hero Offer, 3 Packages + Retainer, Next.js vs WordPress, SEO Blog & Sitemap)
 - **Hero & Lead Magnet CTA:** Updated main offer to *"Надшвидкі сайти на Next.js · Google Ads і SEO за 14 днів — від $600."* with lead-magnet CTA (*"Отримати безкоштовний експрес-аудит ніші"*) + direct Telegram / Viber pills.
 - **Transparent 3-Tier Pricing + Retainer (`PackagesAndRetainerSection.tsx`):** Added 3 clear USD packages (*Старт / Лендінг від $600*, *Бізнес-сайт / Магазин від $1 200*, *Сайт + запуск реклами від $2 000*) plus a dedicated monthly Retainer block (*Щомісячне ведення: Google Ads + SEO + підтримка — від $250/міс*).
