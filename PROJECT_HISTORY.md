@@ -1,5 +1,13 @@
 # Project History — BOBR STUDIO
 
+## 2026-12-24 — Added FavoritBud 3-Style E-Commerce Cases to Bobr Studio Portfolio
+- Added 3 new `ecommerce` portfolio cases to `src/data/cases.ts` (cases `12`, `13`, `14`) with full Ukrainian & English case study copy and live interactive previews:
+  - `favoritbud-industrial` (`v6.html` — Portwal Editorial) — **featured on the Bobr Studio home page** (`featuredOnHome: true`).
+  - `favoritbud-navy` (`v5.html` — Deep Navy Corporate).
+  - `favoritbud-sunlit` (`v4.html` — Sunlit Modern Light UI).
+- Verified clean Next.js production build (`118/118` static pages generated, zero TypeScript/ESLint errors).
+- Deployed to Vercel production: https://bobrstudio.vercel.app
+
 ## 2026-12-23 — High-Ticket Sales System, Cold-Calling CRM Prototype & FavoritBud 6-Style E-Commerce Showcase
 - **Sales Playbook & Cold-Calling System:**
   - Created `client-sales-playbook.md` and printable 3-page A4 `client-sales-playbook.pdf` covering 3 high-ticket B2B niches (building materials, custom manufacturing, energy/engineering), Ukrainian Google Maps/Search queries, cold-call scripts, messenger follow-ups, and 3-tier pricing packages ($950 / $1500 / $2400 + $120–$150/mo retainer).
