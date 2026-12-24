@@ -1,5 +1,10 @@
 # Project History — BOBR STUDIO
 
+## 2026-12-25 — Polished Segment Hero Typography, Eyebrows & 60fps 3D Animations
+- Replaced heavy orange eyebrow pills on `/[locale]/services/[slug]` with crisp editorial mono eyebrows (`01 · ДЛЯ ЛОКАЛЬНОГО БІЗНЕСУ`).
+- Tightened all 4 segment H1 headlines into clean 2-tone display typography matching the main page (muted lead line + bright second line with `#F85B38` accent).
+- Added dedicated 60fps floating + pointer-parallax 3D tactile blocks visual (`SegmentHeroVisual.tsx`) and sticky curtain scroll (`HeroScrollWrapper`) to all 4 segment landing pages.
+
 ## 2026-12-25 — Refined Segment Navigation, Services Dropdown & Unified Portfolio Link
 - Removed split per-segment case grids on `/[locale]/services/[slug]` pages and replaced them with a unified CTA linking to the full filterable `/[locale]/portfolio`.
 - Upgraded scenario navigation to a sleek 4-card top switcher bar on every `/services/*` page plus an interactive **"Послуги ▾"** dropdown menu in `Navbar.tsx` (desktop & mobile) so visitors always know where they are and can jump to any scenario in 1 click.
