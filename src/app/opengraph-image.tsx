@@ -64,9 +64,11 @@ export default function RootOpenGraphImage() {
               marginTop: "10px",
             }}
           >
-            <span>{t.hero.lineBrightBefore}</span>
-            <span style={{ color: "#F85B38" }}>{t.hero.lineAccent}</span>
-            <span>{t.hero.lineBrightAfter}</span>
+            <span>{t.hero.lineBrightBefore.trim()}</span>
+            <span style={{ color: "#F85B38", marginLeft: "14px", marginRight: "14px" }}>
+              {t.hero.lineAccent}
+            </span>
+            <span>{t.hero.lineBrightAfter.trim()}</span>
           </div>
           <div style={{ fontSize: "22px", color: "#B8B0A5", marginTop: "22px" }}>
             {t.hero.subtitle}

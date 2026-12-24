@@ -153,11 +153,11 @@ export default async function OpenGraphImage({
                 flexWrap: "wrap",
               }}
             >
-              <span>{t.hero.lineBrightBefore}</span>
-              <span style={{ color: "#F85B38", fontWeight: 700 }}>
+              <span>{t.hero.lineBrightBefore.trim()}</span>
+              <span style={{ color: "#F85B38", fontWeight: 700, marginLeft: "14px", marginRight: "14px" }}>
                 {t.hero.lineAccent}
               </span>
-              <span>{t.hero.lineBrightAfter}</span>
+              <span>{t.hero.lineBrightAfter.trim()}</span>
             </div>
             <div
               style={{
