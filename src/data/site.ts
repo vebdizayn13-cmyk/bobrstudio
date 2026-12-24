@@ -1,7 +1,8 @@
 export const SITE = {
   name: "BOBR STUDIO",
   tagline: "WEB DESIGN & AI AUTOMATION",
-  domain: "bobrstudio.com",
+  domain: "bobrstudio.vercel.app",
+  siteUrl: "https://bobrstudio.vercel.app",
   phoneRaw: "+380963915083",
   phoneDisplay: "+380 96 391 50 83",
   email: "vebdizayn13@gmail.com",

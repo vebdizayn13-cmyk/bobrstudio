@@ -1,5 +1,10 @@
 # Project History — BOBR STUDIO
 
+## 2026-12-24 — OpenGraph & Social Preview Cards
+- Added dynamic `1200×630` branded OpenGraph preview cards (`src/app/opengraph-image.tsx` and localized `src/app/[locale]/opengraph-image.tsx` for all 7 languages).
+- Added full `openGraph` (`og:title`, `og:description`, `og:image`, `og:url`, `og:site_name`, `og:locale`) and `twitter` (`summary_large_image`) metadata across root layout, localized homepages, `/[locale]/portfolio`, and all `/[locale]/cases/[slug]` pages.
+- Updated `SITE.siteUrl` to `https://bobrstudio.vercel.app` so Telegram, Viber, LinkedIn, and Facebook scrapers resolve preview images reliably.
+
 ## 2026-12-24 — Added FavoritBud 3-Style E-Commerce Cases to Bobr Studio Portfolio
 - Added 3 new `ecommerce` portfolio cases to `src/data/cases.ts` (cases `12`, `13`, `14`) with full Ukrainian & English case study copy and live interactive previews:
   - `favoritbud-industrial` (`v6.html` — Portwal Editorial) — **featured on the Bobr Studio home page** (`featuredOnHome: true`).

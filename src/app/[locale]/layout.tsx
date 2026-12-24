@@ -21,15 +21,40 @@ export async function generateMetadata({
 
   const languages: Record<string, string> = {};
   for (const loc of LOCALES) {
-    languages[LOCALE_META[loc].hrefLang] = `https://${SITE.domain}/${loc}`;
+    languages[LOCALE_META[loc].hrefLang] = `${SITE.siteUrl}/${loc}`;
   }
+
+  const pageUrl = `${SITE.siteUrl}/${locale}`;
+  const ogImageUrl = `${SITE.siteUrl}/${locale}/opengraph-image`;
 
   return {
     title: t.meta.title,
     description: t.meta.description,
     alternates: {
-      canonical: `https://${SITE.domain}/${locale}`,
+      canonical: pageUrl,
       languages,
+    },
+    openGraph: {
+      type: "website",
+      siteName: SITE.name,
+      locale: LOCALE_META[locale].hrefLang,
+      url: pageUrl,
+      title: t.meta.title,
+      description: t.meta.description,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: t.meta.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t.meta.title,
+      description: t.meta.description,
+      images: [ogImageUrl],
     },
   };
 }

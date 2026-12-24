@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, ExternalLink, Send, X } from "lucide-react";
@@ -18,6 +19,43 @@ export function generateStaticParams() {
     }
   }
   return params;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  if (!isValidLocale(locale)) return {};
+  const caseStudy = getCaseBySlug(slug);
+  if (!caseStudy) return {};
+
+  const data = caseStudy.translations[locale];
+  const title = `${data.title} — ${SITE.name}`;
+  const description = data.subtitle;
+  const pageUrl = `${SITE.siteUrl}/${locale}/cases/${slug}`;
+  const ogImageUrl = `${SITE.siteUrl}/${locale}/opengraph-image`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: pageUrl },
+    openGraph: {
+      type: "article",
+      siteName: SITE.name,
+      url: pageUrl,
+      title,
+      description,
+      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImageUrl],
+    },
+  };
 }
 
 export default async function CaseStudyPage({
