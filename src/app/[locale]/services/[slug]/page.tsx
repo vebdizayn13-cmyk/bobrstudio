@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, MessageCircle, Send, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, MessageCircle, Send, X } from "lucide-react";
 import { LOCALES, Locale, isValidLocale } from "@/lib/i18n";
 import { getTranslations } from "@/data/translations";
 import { SERVICE_SEGMENTS, getLocalizedSegment, getSegmentBySlug } from "@/data/segments";
@@ -10,7 +10,6 @@ import { CASE_STUDIES } from "@/data/cases";
 import { SITE } from "@/data/site";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { LiveSitePreview } from "@/components/LiveSitePreview";
 import { ContactFormSection } from "@/components/ContactFormSection";
 
 export function generateStaticParams() {
@@ -76,18 +75,56 @@ export default async function SegmentLandingPage({
   const base = `/${typedLocale}`;
   const isUk = typedLocale === "uk";
 
-  const relatedCases = data.relatedCaseSlugs
-    .map((s) => CASE_STUDIES.find((c) => c.slug === s))
-    .filter((c): c is NonNullable<typeof c> => Boolean(c));
-
   return (
     <>
       <Navbar locale={typedLocale} t={t} mode="case" />
 
       <main className="flex-1">
         {/* Segment Dark Hero */}
-        <section className="bg-[#0F0E0D] pt-14 pb-24 sm:pt-20 sm:pb-28">
+        <section className="bg-[#0F0E0D] pt-10 pb-24 sm:pt-14 sm:pb-28">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+            {/* Top Tactile 4-Scenario Switcher Bar so visitors immediately see where they are */}
+            <div className="mb-10 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+              {SERVICE_SEGMENTS.map((other) => {
+                const otherData = getLocalizedSegment(other, typedLocale);
+                const active = other.slug === seg.slug;
+                return (
+                  <Link
+                    key={other.slug}
+                    href={`${base}/services/${other.slug}`}
+                    className={`group flex items-center justify-between gap-3 rounded-[16px] border px-4 py-3.5 transition ${
+                      active
+                        ? "border-[#F85B38] bg-[#201E1C] text-[#F3EFE8] shadow-[0_8px_24px_rgba(248,91,56,0.16)]"
+                        : "border-[#3A3632] bg-[#171615] text-[#B8B0A5] hover:border-[#6B655D] hover:bg-[#201E1C] hover:text-[#F3EFE8]"
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 font-mono-meta text-[10px] uppercase">
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            active ? "bg-[#F85B38]" : "bg-[#6B655D]"
+                          }`}
+                        />
+                        <span className={active ? "text-[#F85B38]" : "text-[#8C857B]"}>
+                          {otherData.priceBadge}
+                        </span>
+                      </div>
+                      <div className="mt-1 truncate text-sm font-medium">
+                        {otherData.shortTitle}
+                      </div>
+                    </div>
+                    <ArrowUpRight
+                      className={`h-4 w-4 shrink-0 transition ${
+                        active
+                          ? "text-[#F85B38]"
+                          : "text-[#6B655D] group-hover:text-[#F3EFE8]"
+                      }`}
+                    />
+                  </Link>
+                );
+              })}
+            </div>
+
             <div className="flex flex-wrap items-center gap-3 font-mono-meta text-xs">
               <span className="rounded-full bg-[#F85B38] px-3.5 py-1 font-semibold text-[#0F0E0D]">
                 {data.eyebrow}
@@ -144,7 +181,7 @@ export default async function SegmentLandingPage({
           </div>
         </section>
 
-        {/* Warm Paper Sheet: Pain vs Solution + Deliverables */}
+        {/* Warm Paper Sheet: Pain vs Solution + Deliverables + Unified Portfolio CTA */}
         <section className="sheet-base sheet-paper z-10 pt-16 pb-24 sm:pt-20 sm:pb-28">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
             <div className="grid gap-6 lg:grid-cols-2">
@@ -208,73 +245,30 @@ export default async function SegmentLandingPage({
               </div>
             </div>
 
-            {/* Other Segments Navigation */}
-            <div className="mt-16 border-t border-[#D6CFC3] pt-10">
-              <div className="font-mono-meta text-xs text-[#6A635A] uppercase">
-                {isUk ? "ІНШІ СЦЕНАРІЇ BOBR STUDIO" : "OTHER SOLUTIONS"}
+            {/* Unified Portfolio CTA Card (all projects together with category filter) */}
+            <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-[26px] border border-[#151311] bg-[#151311] p-7 text-[#F3EFE8] sm:flex-row sm:items-center sm:p-9">
+              <div>
+                <div className="font-mono-meta text-xs font-semibold tracking-[0.12em] text-[#F85B38] uppercase">
+                  {isUk
+                    ? `ПОРТФОЛІО · ${CASE_STUDIES.length} РЕАЛЬНИХ ПРОЄКТІВ`
+                    : `PORTFOLIO · ${CASE_STUDIES.length} LIVE PROJECTS`}
+                </div>
+                <h3 className="mt-2 font-display text-2xl font-light text-[#F3EFE8] sm:text-3xl">
+                  {isUk
+                    ? "Подивіться всі живі сайти у єдиному портфоліо з фільтром"
+                    : "Explore all live websites in our filterable portfolio"}
+                </h3>
               </div>
-              <div className="mt-4 flex flex-wrap gap-2.5">
-                {SERVICE_SEGMENTS.map((other) => {
-                  const otherData = getLocalizedSegment(other, typedLocale);
-                  const active = other.slug === seg.slug;
-                  return (
-                    <Link
-                      key={other.slug}
-                      href={`${base}/services/${other.slug}`}
-                      className={`rounded-full px-4 py-2 text-xs font-medium transition ${
-                        active
-                          ? "bg-[#151311] text-[#F6F3EE]"
-                          : "border border-[#857E74] text-[#151311] hover:border-[#151311]"
-                      }`}
-                    >
-                      {otherData.shortTitle} · {otherData.priceBadge}
-                    </Link>
-                  );
-                })}
-              </div>
+              <Link
+                href={`${base}/portfolio`}
+                className="btn-accent inline-flex h-[52px] shrink-0 items-center gap-2 px-7 text-sm"
+              >
+                <span>{isUk ? "Відкрити портфоліо" : "Open portfolio"}</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
         </section>
-
-        {/* Dark Sheet: Related Live Cases */}
-        {relatedCases.length > 0 && (
-          <section className="sheet-base sheet-dark z-20 pt-16 pb-24 sm:pt-20 sm:pb-28">
-            <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
-              <div className="font-mono-meta text-xs font-medium tracking-[0.12em] text-[#F85B38] uppercase">
-                {isUk ? "РЕЛЕВАНТНІ ЖИВІ КЕЙСИ" : "RELEVANT LIVE CASES"}
-              </div>
-              <h2 className="mt-3 font-display text-3xl font-extralight text-[#F3EFE8] sm:text-4xl">
-                {isUk ? "Приклади реалізованих проєктів" : "Examples already live"}
-              </h2>
-
-              <div className="mt-10 grid gap-8 md:grid-cols-3">
-                {relatedCases.map((item) => {
-                  const cData = item.translations[typedLocale];
-                  return (
-                    <Link
-                      key={item.slug}
-                      href={`${base}/cases/${item.slug}`}
-                      className="group flex flex-col"
-                    >
-                      <div className="aspect-[4/3] w-full overflow-hidden rounded-[18px] border border-[#3A3632] bg-[#171615]">
-                        <div className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]">
-                          <LiveSitePreview url={item.liveUrl} title={cData.shortTitle} />
-                        </div>
-                      </div>
-                      <div className="mt-4 flex items-center justify-between">
-                        <h3 className="font-display text-xl text-[#F3EFE8] group-hover:text-[#F85B38]">
-                          {cData.shortTitle}
-                        </h3>
-                        <span className="text-[#F85B38]">→</span>
-                      </div>
-                      <p className="mt-1.5 text-sm text-[#B8B0A5]">{cData.flowSummary}</p>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-        )}
 
         {/* Orange Contact Audit Sheet */}
         <ContactFormSection locale={typedLocale} t={t} />

@@ -1,5 +1,9 @@
 # Project History — BOBR STUDIO
 
+## 2026-12-25 — Refined Segment Navigation, Services Dropdown & Unified Portfolio Link
+- Removed split per-segment case grids on `/[locale]/services/[slug]` pages and replaced them with a unified CTA linking to the full filterable `/[locale]/portfolio`.
+- Upgraded scenario navigation to a sleek 4-card top switcher bar on every `/services/*` page plus an interactive **"Послуги ▾"** dropdown menu in `Navbar.tsx` (desktop & mobile) so visitors always know where they are and can jump to any scenario in 1 click.
+
 ## 2026-12-25 — 4 Dedicated Google Ads / SEO Segment Landing Pages & Scenario Switcher
 - Added 4 targeted landing pages (`/[locale]/services/[slug]` + short `/services/[slug]` redirects for Google Ads) with tailored offers, pain/solution cards, deliverables, relevant live cases, and individual OpenGraph metadata:
   - `/uk/services/business` — Сайт для локального бізнесу (Instagram → Google за 14 днів)

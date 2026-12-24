@@ -7,6 +7,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { BobrLogo } from "@/components/BobrLogo";
 import { LOCALES, LOCALE_META, Locale } from "@/lib/i18n";
 import { TranslationDict } from "@/data/translations";
+import { SERVICE_SEGMENTS, getLocalizedSegment } from "@/data/segments";
 
 interface NavbarProps {
   locale: Locale;
@@ -17,6 +18,7 @@ interface NavbarProps {
 export function Navbar({ locale, t, mode = "home" }: NavbarProps) {
   const pathname = usePathname();
   const [langOpen, setLangOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const switchLocaleHref = (target: Locale) => {
@@ -51,9 +53,52 @@ export function Navbar({ locale, t, mode = "home" }: NavbarProps) {
         {/* Right cluster matching Delkind header */}
         <div className="hidden items-center gap-7 lg:flex">
           <nav className="flex items-center gap-7 text-[15px] text-[#B8B0A5]">
-            <Link href={`${base}#services`} className="transition hover:text-[#F3EFE8]">
-              {t.nav.services}
-            </Link>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setServicesOpen((o) => !o)}
+                className="inline-flex items-center gap-1 transition hover:text-[#F3EFE8]"
+              >
+                <span>{t.nav.services}</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition ${servicesOpen ? "rotate-180" : ""}`}
+                />
+              </button>
+
+              {servicesOpen && (
+                <>
+                  <div
+                    className="fixed inset-0 z-10"
+                    onClick={() => setServicesOpen(false)}
+                  />
+                  <div className="absolute left-0 z-20 mt-3 w-80 overflow-hidden rounded-2xl border border-[#3A3632] bg-[#171615] p-2 shadow-2xl">
+                    {SERVICE_SEGMENTS.map((seg) => {
+                      const sData = getLocalizedSegment(seg, locale);
+                      return (
+                        <Link
+                          key={seg.slug}
+                          href={`${base}/services/${seg.slug}`}
+                          onClick={() => setServicesOpen(false)}
+                          className="flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 transition hover:bg-[#201E1C]"
+                        >
+                          <div className="min-w-0">
+                            <div className="text-sm font-medium text-[#F3EFE8]">
+                              {sData.shortTitle}
+                            </div>
+                            <div className="truncate font-mono-meta text-[10px] text-[#8C857B]">
+                              {sData.audienceTag}
+                            </div>
+                          </div>
+                          <span className="shrink-0 font-mono-meta text-[11px] font-semibold text-[#F85B38]">
+                            {sData.priceBadge}
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
+            </div>
             <Link
               href={`${base}/portfolio`}
               className={`transition hover:text-[#F3EFE8] ${
@@ -161,14 +206,27 @@ export function Navbar({ locale, t, mode = "home" }: NavbarProps) {
       {/* Mobile menu */}
       {mobileOpen && (
         <div className="border-b border-[#3A3632] bg-[#171615] px-4 py-5 lg:hidden">
-          <div className="flex flex-col gap-3">
-            <Link
-              href={`${base}#services`}
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-3 py-2 text-base text-[#F3EFE8]"
-            >
+          <div className="flex flex-col gap-2">
+            <div className="px-3 pt-1 font-mono-meta text-[10px] text-[#8C857B] uppercase">
               {t.nav.services}
-            </Link>
+            </div>
+            {SERVICE_SEGMENTS.map((seg) => {
+              const sData = getLocalizedSegment(seg, locale);
+              return (
+                <Link
+                  key={seg.slug}
+                  href={`${base}/services/${seg.slug}`}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-between rounded-xl px-3 py-2 text-sm text-[#F3EFE8] hover:bg-[#201E1C]"
+                >
+                  <span>{sData.shortTitle}</span>
+                  <span className="font-mono-meta text-xs text-[#F85B38]">
+                    {sData.priceBadge}
+                  </span>
+                </Link>
+              );
+            })}
+            <div className="my-1 border-t border-[#3A3632]" />
             <Link
               href={`${base}/portfolio`}
               onClick={() => setMobileOpen(false)}
