@@ -108,6 +108,11 @@ export function Footer({ locale, t }: FooterProps) {
                   </Link>
                 </li>
                 <li>
+                  <Link href={`${base}/blog`} className="transition hover:text-[#F3EFE8]">
+                    {t.nav.blog}
+                  </Link>
+                </li>
+                <li>
                   <Link href={`${base}#steps`} className="transition hover:text-[#F3EFE8]">
                     {t.process.eyebrow.replace(/^\d+\s*/, "")}
                   </Link>

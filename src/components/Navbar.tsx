@@ -65,6 +65,9 @@ export function Navbar({ locale, t, mode = "home" }: NavbarProps) {
             <Link href={`${base}#pricing`} className="transition hover:text-[#F3EFE8]">
               {t.nav.pricing}
             </Link>
+            <Link href={`${base}/blog`} className="transition hover:text-[#F3EFE8]">
+              {t.nav.blog}
+            </Link>
           </nav>
 
           {/* 7-language switcher */}
@@ -179,6 +182,13 @@ export function Navbar({ locale, t, mode = "home" }: NavbarProps) {
               className="rounded-xl px-3 py-2 text-base text-[#F3EFE8]"
             >
               {t.nav.pricing}
+            </Link>
+            <Link
+              href={`${base}/blog`}
+              onClick={() => setMobileOpen(false)}
+              className="rounded-xl px-3 py-2 text-base text-[#F3EFE8]"
+            >
+              {t.nav.blog}
             </Link>
             <Link
               href={`${base}#contact`}

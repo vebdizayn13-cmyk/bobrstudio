@@ -2,7 +2,9 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { MessageCircle, Send } from "lucide-react";
 import { TranslationDict } from "@/data/translations";
+import { SITE } from "@/data/site";
 
 interface HeroInteractiveSectionProps {
   t: TranslationDict;
@@ -206,19 +208,29 @@ export function HeroInteractiveSection({
               {t.hero.subtitle}
             </p>
 
-            <div className="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 href={`${basePath}#contact`}
-                className="btn-accent inline-flex h-[52px] items-center justify-center px-8 text-[15px]"
+                className="btn-accent inline-flex h-[52px] items-center justify-center px-7 text-[15px]"
               >
                 {t.hero.primaryCta}
               </Link>
-              <Link
-                href={`${basePath}/portfolio`}
-                className="btn-ghost-dark inline-flex h-[52px] items-center justify-center px-7 text-[15px]"
+              <a
+                href={SITE.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost-dark inline-flex h-[52px] items-center gap-2 px-5 text-sm"
               >
-                {t.hero.secondaryCta}
-              </Link>
+                <Send className="h-4 w-4 text-[#F85B38]" />
+                <span>Telegram</span>
+              </a>
+              <a
+                href={SITE.viberUrl}
+                className="btn-ghost-dark inline-flex h-[52px] items-center gap-2 px-5 text-sm"
+              >
+                <MessageCircle className="h-4 w-4 text-[#F85B38]" />
+                <span>Viber</span>
+              </a>
             </div>
 
             <p className="mt-5 font-mono-meta text-xs leading-relaxed text-[#8C857B]">

@@ -10,6 +10,8 @@ import { Footer } from "@/components/Footer";
 import { LiveSitePreview } from "@/components/LiveSitePreview";
 import { HeroInteractiveSection } from "@/components/HeroInteractiveSection";
 import { HeroScrollWrapper } from "@/components/HeroScrollWrapper";
+import { WhyNextjsSection } from "@/components/WhyNextjsSection";
+import { PackagesAndRetainerSection } from "@/components/PackagesAndRetainerSection";
 import { FaqSection } from "@/components/FaqSection";
 import { ContactFormSection } from "@/components/ContactFormSection";
 
@@ -136,6 +138,9 @@ export default async function HomePage({
                 </div>
               </div>
             </div>
+
+            {/* Why Next.js vs WordPress / Elementor business comparison */}
+            <WhyNextjsSection locale={typedLocale} />
           </div>
         </section>
 
@@ -208,6 +213,20 @@ export default async function HomePage({
                       <p className="mt-2 text-[15px] leading-relaxed text-[#B8B0A5]">
                         {data.flowSummary}
                       </p>
+
+                      {/* Business metrics strip: Task -> Speed / Result */}
+                      <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[#3A3632]/70 pt-3.5">
+                        {data.stats.slice(0, 3).map((st) => (
+                          <div key={st.label}>
+                            <div className="font-mono-meta text-sm font-semibold text-[#F85B38]">
+                              {st.value}
+                            </div>
+                            <div className="truncate font-mono-meta text-[10px] text-[#8C857B]">
+                              {st.label}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   );
                 })}
@@ -337,6 +356,9 @@ export default async function HomePage({
                 {t.pricing.lead}
               </p>
             </div>
+
+            {/* 3 Transparent Packages ($600 / $1200 / $2000) + Monthly Retainer */}
+            <PackagesAndRetainerSection locale={typedLocale} basePath={base} />
 
             {/* Signature Delkind #ECE8E0 32px-Rounded Pricing Box */}
             <div className="mt-12 rounded-[24px] bg-[#ECE8E0] p-6 sm:rounded-[32px] sm:p-10">

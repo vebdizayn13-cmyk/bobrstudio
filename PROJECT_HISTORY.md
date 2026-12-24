@@ -1,5 +1,12 @@
 # Project History — BOBR STUDIO
 
+## 2026-12-25 — Strategic Conversion Upgrade (Hero Offer, 3 Packages + Retainer, Next.js vs WordPress, SEO Blog & Sitemap)
+- **Hero & Lead Magnet CTA:** Updated main offer to *"Надшвидкі сайти на Next.js · Google Ads і SEO за 14 днів — від $600."* with lead-magnet CTA (*"Отримати безкоштовний експрес-аудит ніші"*) + direct Telegram / Viber pills.
+- **Transparent 3-Tier Pricing + Retainer (`PackagesAndRetainerSection.tsx`):** Added 3 clear USD packages (*Старт / Лендінг від $600*, *Бізнес-сайт / Магазин від $1 200*, *Сайт + запуск реклами від $2 000*) plus a dedicated monthly Retainer block (*Щомісячне ведення: Google Ads + SEO + підтримка — від $250/міс*).
+- **Next.js vs WordPress / Elementor (`WhyNextjsSection.tsx`):** Added jargon-free business comparison table highlighting `< 1s` speed, Google Ads Quality Score, reliability, and 100% ownership.
+- **Business-Metric Case Cards:** Added compact 3-metric strips directly on homepage featured case cards.
+- **SEO Blog & Technical SEO:** Launched `/[locale]/blog` and `/[locale]/blog/[slug]` with 5 high-intent Ukrainian/English articles, added Blog links to Navbar & Footer, and generated `src/app/sitemap.ts` (`/sitemap.xml`) and `src/app/robots.ts` (`/robots.txt`) for Google Search Console.
+
 ## 2026-12-24 — OpenGraph & Social Preview Cards
 - Added dynamic `1200×630` branded OpenGraph preview cards (`src/app/opengraph-image.tsx` and localized `src/app/[locale]/opengraph-image.tsx` for all 7 languages) and fixed spacing around the `70%` coral highlight in Satori flex layout.
 - Added full `openGraph` (`og:title`, `og:description`, `og:image`, `og:url`, `og:site_name`, `og:locale`) and `twitter` (`summary_large_image`) metadata across root layout, localized homepages, `/[locale]/portfolio`, and all `/[locale]/cases/[slug]` pages.
